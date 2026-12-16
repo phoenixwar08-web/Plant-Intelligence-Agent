@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="920" height="430" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="34" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#0f172a">边云协同与可插拔外挂系统架构（2.0.0）</text>
+
+  <!-- Layer 1: Read-only Sensors & Vision -->
+  <rect x="240" y="54" width="440" height="52" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="460" y="76" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">上游只读观测源</text>
+  <text x="460" y="96" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="12" font-weight="400" fill="#1e3a8a">土壤传感器曲线  +  主机 vision.v1 JSON</text>
+
+  <path d="M 350 106 L 240 138" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M 570 106 L 680 138" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- Layer 2 Left: Edge Frozen Backbone + Pluggable Adapters -->
+  <rect x="40" y="140" width="390" height="122" rx="12" fill="#f0fdf4" stroke="#10b981" stroke-width="2"/>
+  <text x="235" y="166" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#047857">边端：冻结 Qwen3.5-4B（0 修改）</text>
+  <rect x="60" y="182" width="106" height="62" rx="8" fill="#ffffff" stroke="#34d399" stroke-width="1.5"/>
+  <text x="113" y="206" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#065f46">Plugin A</text>
+  <text x="113" y="226" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#334155">弱响应核查</text>
+
+  <rect x="182" y="182" width="106" height="62" rx="8" fill="#ffffff" stroke="#34d399" stroke-width="1.5"/>
+  <text x="235" y="206" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#065f46">Plugin B</text>
+  <text x="235" y="226" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#334155">土壤+视觉</text>
+
+  <rect x="304" y="182" width="106" height="62" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.5"/>
+  <text x="357" y="206" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#475569">Plugin N</text>
+  <text x="357" y="226" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#64748b">新问题孵化</text>
+
+  <!-- Escalation arrow -->
+  <path d="M 430 200 L 488 200" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="459" y="191" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#475569">疑难升级</text>
+
+  <!-- Layer 2 Right: Cloud LLM + 4 Hands -->
+  <rect x="490" y="140" width="390" height="122" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="685" y="166" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#6d28d9">云端大模型 + 4 类“手”</text>
+  <rect x="510" y="182" width="168" height="28" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="594" y="200" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#4c1d95">① 只读查证（土壤+视觉）</text>
+  <rect x="692" y="182" width="168" height="28" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="776" y="200" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#4c1d95">② 确定性计算 + 植物先验</text>
+  <rect x="510" y="218" width="168" height="28" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="594" y="236" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#4c1d95">③ 安全走廊调参 + 排查单</text>
+  <rect x="692" y="218" width="168" height="28" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="776" y="236" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#4c1d95">④ 证实案例反哺档案库</text>
+
+  <!-- Down to Unified Policy & Phase3 -->
+  <path d="M 235 262 L 340 296" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M 685 262 L 580 296" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- Layer 3: Unified Policy + Phase3 -->
+  <rect x="160" y="298" width="600" height="54" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <text x="460" y="321" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#b45309">统一策略配置  →  Phase3（唯一控泵出口） →  ESP32 水泵</text>
+  <text x="460" y="341" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11.5" font-weight="400" fill="#92400e">硬件硬护栏  >  人工接管  >  云端走廊 (TTL)  >  本地默认</text>
+
+  <!-- Layer 4: Continual Feedback Bar -->
+  <rect x="160" y="368" width="600" height="44" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="460" y="395" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#047857">持续进化闭环：三把尺子  →  新问题档案库  →  EWC 更新  →  Shadow Gate v2  →  热切换</text>
+  <path d="M 160 390 L 18 390 L 18 201 L 38 201" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ar-g)"/>
+</svg>

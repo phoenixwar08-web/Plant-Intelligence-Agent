@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/></marker></defs>
+<rect width="980" height="560" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="490.0" y="32" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#0f172a">实现过程演进路线：每一步都由上一步暴露的问题驱动</text>
+<text x="490.0" y="52" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11.5" font-weight="400" fill="#475569">做法 → 实测暴露的问题 → 下一步设计决策（数据均来自真实 soil3 / soil2 历史回放与原生推理）</text>
+<rect x="25" y="70" width="300" height="222" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<rect x="25" y="70" width="300" height="32" rx="10" fill="#64748b"/>
+<rect x="25" y="92" width="300" height="10" fill="#64748b"/>
+<text x="39" y="91" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#ffffff">① 切入点：选典型问题做外挂</text>
+<rect x="37" y="111" width="36" height="18" rx="4" fill="#334155" opacity="0.12"/>
+<text x="55" y="124" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#334155">做法</text>
+<text x="81" y="124" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">先梳理 3 类典型养护问题，以“弱响应</text>
+<text x="81" y="142" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">浇水异常核查”为首个切入点训外挂</text>
+<rect x="37" y="167" width="36" height="18" rx="4" fill="#334155" opacity="0.12"/>
+<text x="55" y="180" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#334155">方案</text>
+<text x="81" y="180" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">挂在冻结 Qwen3.5-4B 第 32 层单矩阵</text>
+<text x="81" y="198" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">attn_output，r=4，26,624 参数，104 KB</text>
+<rect x="37" y="223" width="36" height="18" rx="4" fill="#b91c1c" opacity="0.12"/>
+<text x="55" y="236" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">问题</text>
+<text x="81" y="236" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">盲测 77.5%–78.9%，未超规则 79.5%；</text>
+<text x="81" y="254" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">单矩阵容量不足，新数据进来易忘旧规律</text>
+<path d="M 327 181.0 L 338 181.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="340" y="70" width="300" height="222" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+<rect x="340" y="70" width="300" height="32" rx="10" fill="#7c3aed"/>
+<rect x="340" y="92" width="300" height="10" fill="#7c3aed"/>
+<text x="354" y="91" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#ffffff">② 突破容量：4 模块非线性外挂</text>
+<rect x="352" y="111" width="36" height="18" rx="4" fill="#1d4ed8" opacity="0.12"/>
+<text x="370" y="124" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">决策</text>
+<text x="396" y="124" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">扩容为 blk.31 四模块联合非线性外挂</text>
+<text x="396" y="142" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">(attn+gate+up+down, r=8, 1.34 MB)</text>
+<rect x="352" y="167" width="36" height="18" rx="4" fill="#b91c1c" opacity="0.12"/>
+<text x="370" y="180" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">新坑</text>
+<text x="396" y="180" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">33.5 万参数从零重训并放大难例会</text>
+<text x="396" y="198" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">过拟合，盲测一度跌至 68.7%</text>
+<rect x="352" y="223" width="36" height="18" rx="4" fill="#047857" opacity="0.12"/>
+<text x="370" y="236" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#047857">解决</text>
+<text x="396" y="236" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">热启动 + EWC 锚定 + 锚点回放 + 难例加权</text>
+<text x="396" y="254" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">→ 原生盲测 79.67%，反超静态规则</text>
+<path d="M 642 181.0 L 653 181.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="655" y="70" width="300" height="222" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+<rect x="655" y="70" width="300" height="32" rx="10" fill="#d97706"/>
+<rect x="655" y="92" width="300" height="10" fill="#d97706"/>
+<text x="669" y="91" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#ffffff">③ 新局限：只能解这一类问题</text>
+<rect x="667" y="111" width="36" height="18" rx="4" fill="#b91c1c" opacity="0.12"/>
+<text x="685" y="124" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">发现</text>
+<text x="711" y="124" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">79.67% 准确率只评判了“弱响应浇水</text>
+<text x="711" y="142" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">异常”这一类问题，解不了其他问题</text>
+<rect x="667" y="167" width="36" height="18" rx="4" fill="#b91c1c" opacity="0.12"/>
+<text x="685" y="180" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">盲区</text>
+<text x="711" y="180" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">土壤正常但叶片萎蔫/黄褐、探头漂移、</text>
+<text x="711" y="198" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">阈值不合理、根因定位都覆盖不到</text>
+<rect x="667" y="223" width="36" height="18" rx="4" fill="#1d4ed8" opacity="0.12"/>
+<text x="685" y="236" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">决策</text>
+<text x="711" y="236" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">不能靠一个外挂包打天下，必须建立</text>
+<text x="711" y="254" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">评判与收纳体系，按问题类型孵化插件</text>
+<rect x="25" y="316" width="300" height="222" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+<rect x="25" y="316" width="300" height="32" rx="10" fill="#059669"/>
+<rect x="25" y="338" width="300" height="10" fill="#059669"/>
+<text x="39" y="337" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#ffffff">④ 建评判体系：三把尺子 + 档案库</text>
+<rect x="37" y="357" width="36" height="18" rx="4" fill="#334155" opacity="0.12"/>
+<text x="55" y="370" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#334155">尺子</text>
+<text x="81" y="370" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">物理先验尺子 + 土壤/vision.v1 联合</text>
+<text x="81" y="388" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">代价尺子 + 人工/云端回执尺子</text>
+<rect x="37" y="413" width="36" height="18" rx="4" fill="#1d4ed8" opacity="0.12"/>
+<text x="55" y="426" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">收纳</text>
+<text x="81" y="426" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">把旧外挂解不了的新问题按类收纳进</text>
+<text x="81" y="444" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">新问题档案库，满 20 条自动触发孵化</text>
+<rect x="37" y="469" width="36" height="18" rx="4" fill="#047857" opacity="0.12"/>
+<text x="55" y="482" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#047857">实测</text>
+<text x="81" y="482" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">从 641 帧真实 vision.v1 抓出 25 条冲突、</text>
+<text x="81" y="500" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">23 条慢性黄褐，并拦下 27 帧低质/3 帧误标</text>
+<path d="M 327 427.0 L 338 427.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="340" y="316" width="300" height="222" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+<rect x="340" y="316" width="300" height="32" rx="10" fill="#0284c7"/>
+<rect x="340" y="338" width="300" height="10" fill="#0284c7"/>
+<text x="354" y="337" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#ffffff">⑤ 复制落地：孵化独立新插件</text>
+<rect x="352" y="357" width="36" height="18" rx="4" fill="#334155" opacity="0.12"/>
+<text x="370" y="370" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#334155">做法</text>
+<text x="396" y="370" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">复用 4 模块非线性外挂方案，针对新</text>
+<text x="396" y="388" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">收纳的多模态冲突训练独立 Plugin B</text>
+<rect x="352" y="413" width="36" height="18" rx="4" fill="#1d4ed8" opacity="0.12"/>
+<text x="370" y="426" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">验收</text>
+<text x="396" y="426" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">Shadow Gate v2 四维门控一票否决：</text>
+<text x="396" y="444" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">防遗忘、降联合代价、拒绝无增益覆盖</text>
+<rect x="352" y="469" width="36" height="18" rx="4" fill="#047857" opacity="0.12"/>
+<text x="370" y="482" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#047857">结果</text>
+<text x="396" y="482" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">Plugin B 原生盲测 97.73%、0 误报；</text>
+<text x="396" y="500" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">双插件热切换卸载位级复原误差 = 0</text>
+<path d="M 642 427.0 L 653 427.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="655" y="316" width="300" height="222" rx="10" fill="#ffffff" stroke="#be123c" stroke-width="1.6"/>
+<rect x="655" y="316" width="300" height="32" rx="10" fill="#be123c"/>
+<rect x="655" y="338" width="300" height="10" fill="#be123c"/>
+<text x="669" y="337" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#ffffff">⑥ 兜底与收口：云端“手”+Phase3</text>
+<rect x="667" y="357" width="36" height="18" rx="4" fill="#b91c1c" opacity="0.12"/>
+<text x="685" y="370" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">问题</text>
+<text x="711" y="370" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">刚冒头的新疑难还没攒够样本训插件；</text>
+<text x="711" y="388" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">云端只看短文本会算错数；控泵不能打架</text>
+<rect x="667" y="413" width="36" height="18" rx="4" fill="#1d4ed8" opacity="0.12"/>
+<text x="685" y="426" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">决策</text>
+<text x="711" y="426" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">云端配 4 类“手”先兜底并反哺档案库；</text>
+<text x="711" y="444" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">统一策略配置 + Phase3 唯一控泵出口</text>
+<rect x="667" y="469" width="36" height="18" rx="4" fill="#047857" opacity="0.12"/>
+<text x="685" y="482" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#047857">结果</text>
+<text x="711" y="482" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">越界调参被 Phase3 拒绝；合法覆写</text>
+<text x="711" y="500" text-anchor="start" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="400" fill="#1e293b">带 TTL 到期自动回滚本地默认策略</text>
+<path d="M 805 294 L 805 304 L 175 304 L 175 314" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#ar)"/>
+</svg>

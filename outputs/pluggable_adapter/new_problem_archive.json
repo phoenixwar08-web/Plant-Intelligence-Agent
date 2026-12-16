@@ -1,0 +1,379 @@
+{
+  "incubation_threshold": 20,
+  "hard_case_queues": {
+    "soil3.weak_response_check": [
+      {
+        "case_id": "S3_KNOWN_01",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T10:05:00",
+        "problem_cluster": "weak_response_check",
+        "ruler_name": "ruler_1_physical_prior",
+        "cost": 2.0,
+        "flags": [
+          "missed_physical_weak_response"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "pre_m": 31.0,
+          "rise": 0.2
+        }
+      }
+    ]
+  },
+  "new_problem_clusters": {
+    "soil3.soil_vision_conflict_or_probe_drift": [
+      {
+        "case_id": "S3_CONFLICT_01",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:01:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_02",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:02:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_03",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:03:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_04",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:04:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_05",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:05:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_06",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:06:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_07",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:07:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_08",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:08:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_09",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:09:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_10",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:10:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_11",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:11:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_12",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:12:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_13",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:13:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_14",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:14:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_15",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:15:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_16",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:16:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_17",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:17:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_18",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:18:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_19",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:19:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      },
+      {
+        "case_id": "S3_CONFLICT_20",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-15T11:20:00",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_joint",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_wilt_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "soil": 38.5,
+          "vision": "severe_wilt"
+        }
+      }
+    ]
+  },
+  "incubation_specs": [
+    {
+      "cluster_key": "soil3.soil_vision_conflict_or_probe_drift",
+      "plant_id": "soil3",
+      "proposed_plugin_type": "soil_vision_conflict_or_probe_drift",
+      "initial_version": "0.1.0-rc.1",
+      "assigned_ruler": "ruler_2_soil_vision_joint",
+      "admitted_cases": 20,
+      "recommended_architecture": "blk31_4mod_r8",
+      "status": "ready_for_offline_training"
+    }
+  ]
+}

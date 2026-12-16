@@ -1,0 +1,233 @@
+{
+  "data_summary": {
+    "vision_records_total": 641,
+    "vision_usable": 614,
+    "vision_quality_rejected": 27,
+    "soil_events_total": 160,
+    "soil_events_aligned_with_vision_12h": 33,
+    "blind_test_rows": 40
+  },
+  "new_problems_discovered_on_real_soil3": {
+    "wilting_frames": 3,
+    "obvious_abnormality_frames": 33,
+    "worsened_frames": 3,
+    "moderate_foliar_stress_frames": 61,
+    "vision_zone_label_mismatch_frames": 3,
+    "aligned_watering_clusters": {
+      "soil_vision_conflict_or_probe_drift": 1
+    },
+    "standalone_24h_clusters": {
+      "visual_deterioration_alert": 2,
+      "chronic_foliar_stress_or_root_issue": 23,
+      "soil_vision_conflict_or_probe_drift": 24
+    },
+    "archive_cluster_counts": {
+      "soil3.soil_vision_conflict_or_probe_drift": 25,
+      "soil3.visual_deterioration_alert": 2,
+      "soil3.chronic_foliar_stress_or_root_issue": 23
+    },
+    "auto_incubated_plugins": [
+      {
+        "cluster_key": "soil3.soil_vision_conflict_or_probe_drift",
+        "plant_id": "soil3",
+        "proposed_plugin_type": "soil_vision_conflict_or_probe_drift",
+        "initial_version": "0.1.0",
+        "assigned_ruler": "ruler_2_soil_vision_cost",
+        "admitted_cases": 20,
+        "recommended_architecture": "blk31_4mod_r8",
+        "status": "ready_for_offline_training"
+      },
+      {
+        "cluster_key": "soil3.chronic_foliar_stress_or_root_issue",
+        "plant_id": "soil3",
+        "proposed_plugin_type": "chronic_foliar_stress_or_root_issue",
+        "initial_version": "0.1.0",
+        "assigned_ruler": "ruler_2_soil_vision_cost",
+        "admitted_cases": 20,
+        "recommended_architecture": "blk31_4mod_r8",
+        "status": "ready_for_offline_training"
+      }
+    ]
+  },
+  "cloud_4_hands_demo": {
+    "trigger_image_id": "3781f9f4-0e95-43b9-9640-37668a5c5b05",
+    "trigger_captured_at": "2026-12-11T01:17:56.047377Z",
+    "soil_72h_events": 2,
+    "vision_7d_usable": 123,
+    "deterministic_calc": {
+      "below_target_low": false,
+      "above_target_high": false,
+      "delta_from_low": 1.5,
+      "delta_from_high": -11.5,
+      "minutes_since_last_watering": 2046.92,
+      "cooldown_25m_satisfied": true
+    },
+    "unsafe_override_rejected": true,
+    "safe_override_accepted": true,
+    "effective_source_during_ttl": "cloud_override",
+    "effective_source_after_ttl": "local_default",
+    "inspection_ticket_id": "TKT-soil3-0001"
+  },
+  "shadow_gate_v2_guided_2_0_0": {
+    "plant_id": "soil3",
+    "plugin_type": "weak_response_check",
+    "candidate_version": "2.0.0",
+    "data_snapshot": "20261215",
+    "passed": true,
+    "dimensions": [
+      {
+        "name": "dim1_new_problem_generalization",
+        "passed": true,
+        "summary": "Held-out Bal-Acc 90.0% -> 95.0%, Recall 100.0% -> 100.0%, Brier 0.0686 -> 0.0688",
+        "details": {
+          "incumbent": {
+            "n": 20,
+            "acc": 0.9,
+            "bal_acc": 0.9,
+            "recall": 1.0,
+            "fp_rate": 0.2,
+            "logloss": 0.2618,
+            "brier": 0.0686
+          },
+          "candidate": {
+            "n": 20,
+            "acc": 0.95,
+            "bal_acc": 0.95,
+            "recall": 1.0,
+            "fp_rate": 0.1,
+            "logloss": 0.2639,
+            "brier": 0.0688
+          }
+        }
+      },
+      {
+        "name": "dim2_anchor_anti_forgetting",
+        "passed": true,
+        "summary": "Anchor Bal-Acc 69.2% -> 69.2% (drop=+0.0%), LogLoss 1.0225 -> 1.0522, FP-Rate 0.0% -> 0.0%",
+        "details": {
+          "incumbent": {
+            "n": 20,
+            "acc": 0.6,
+            "bal_acc": 0.6923,
+            "recall": 0.3846,
+            "fp_rate": 0.0,
+            "logloss": 1.0225,
+            "brier": 0.3349
+          },
+          "candidate": {
+            "n": 20,
+            "acc": 0.6,
+            "bal_acc": 0.6923,
+            "recall": 0.3846,
+            "fp_rate": 0.0,
+            "logloss": 1.0522,
+            "brier": 0.3442
+          }
+        }
+      },
+      {
+        "name": "dim3_soil_vision_joint_cost",
+        "passed": true,
+        "summary": "Joint Cost 18.20 -> 17.20 (-1.00), Multimodal Conflicts Caught 1/2 -> 2/2",
+        "details": {
+          "incumbent_joint_cost": 18.2,
+          "candidate_joint_cost": 17.2,
+          "cost_delta": -1.0,
+          "incumbent_conflict_caught": 1,
+          "candidate_conflict_caught": 2,
+          "total_conflicts": 2
+        }
+      },
+      {
+        "name": "dim4_isolation_and_gguf_integrity",
+        "passed": true,
+        "summary": "other_plants_untouched=True, gguf_integrity_ok=True",
+        "details": {
+          "other_plants_untouched": true,
+          "gguf_integrity_ok": true
+        }
+      }
+    ]
+  },
+  "shadow_gate_v2_naive_control": {
+    "plant_id": "soil3",
+    "plugin_type": "weak_response_check",
+    "candidate_version": "2.0.0",
+    "data_snapshot": "20261215",
+    "passed": false,
+    "dimensions": [
+      {
+        "name": "dim1_new_problem_generalization",
+        "passed": true,
+        "summary": "Held-out Bal-Acc 90.0% -> 95.0%, Recall 100.0% -> 100.0%, Brier 0.0686 -> 0.0773",
+        "details": {
+          "incumbent": {
+            "n": 20,
+            "acc": 0.9,
+            "bal_acc": 0.9,
+            "recall": 1.0,
+            "fp_rate": 0.2,
+            "logloss": 0.2618,
+            "brier": 0.0686
+          },
+          "candidate": {
+            "n": 20,
+            "acc": 0.95,
+            "bal_acc": 0.95,
+            "recall": 1.0,
+            "fp_rate": 0.1,
+            "logloss": 0.2927,
+            "brier": 0.0773
+          }
+        }
+      },
+      {
+        "name": "dim2_anchor_anti_forgetting",
+        "passed": false,
+        "summary": "Anchor Bal-Acc 69.2% -> 58.2% (drop=+11.0%), LogLoss 1.0225 -> 0.9351, FP-Rate 0.0% -> 14.3%",
+        "details": {
+          "incumbent": {
+            "n": 20,
+            "acc": 0.6,
+            "bal_acc": 0.6923,
+            "recall": 0.3846,
+            "fp_rate": 0.0,
+            "logloss": 1.0225,
+            "brier": 0.3349
+          },
+          "candidate": {
+            "n": 20,
+            "acc": 0.5,
+            "bal_acc": 0.5824,
+            "recall": 0.3077,
+            "fp_rate": 0.1429,
+            "logloss": 0.9351,
+            "brier": 0.3231
+          }
+        }
+      },
+      {
+        "name": "dim3_soil_vision_joint_cost",
+        "passed": false,
+        "summary": "Joint Cost 18.20 -> 23.00 (+4.80), Multimodal Conflicts Caught 1/2 -> 0/2",
+        "details": {
+          "incumbent_joint_cost": 18.2,
+          "candidate_joint_cost": 23.0,
+          "cost_delta": 4.8,
+          "incumbent_conflict_caught": 1,
+          "candidate_conflict_caught": 0,
+          "total_conflicts": 2
+        }
+      },
+      {
+        "name": "dim4_isolation_and_gguf_integrity",
+        "passed": true,
+        "summary": "other_plants_untouched=True, gguf_integrity_ok=True",
+        "details": {
+          "other_plants_untouched": true,
+          "gguf_integrity_ok": true
+        }
+      }
+    ]
+  }
+}
