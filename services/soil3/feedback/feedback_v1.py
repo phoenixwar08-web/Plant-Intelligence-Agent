@@ -31,7 +31,7 @@ from services.soil3.telemetry.common import atomic_write_json, load_json
 # Reused so feedback records and episode bindings cannot drift apart: the same
 # timestamp notation, the same episode-id pattern, and the same refusal of
 # reasoning-shaped payload keys as episode.v1.
-from services.soil3.cloud_strategy.validator import (
+from services.soil3.common.validator import (
     normalize_timestamp,
     parse_timestamp,
 )

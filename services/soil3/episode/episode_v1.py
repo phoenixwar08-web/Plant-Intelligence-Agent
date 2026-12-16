@@ -28,7 +28,7 @@ from services.soil3.telemetry.common import atomic_write_json, load_json
 # the same ones strategy.v1 binds with: a later consumer can cross-check
 # strategy.state_sha256 against the episode's embedded snapshot without a
 # second, divergent hashing or normalization code path.
-from services.soil3.cloud_strategy.validator import (
+from services.soil3.common.validator import (
     fingerprint,
     normalize_timestamp,
     parse_timestamp,

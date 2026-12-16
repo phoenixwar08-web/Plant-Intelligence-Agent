@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from services.soil3.cloud_strategy.validator import fingerprint, parse_timestamp
+from services.soil3.common.validator import fingerprint, parse_timestamp
 from services.soil3.phase3_bridge import Phase3Bridge
 
 

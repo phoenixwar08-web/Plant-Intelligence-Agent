@@ -8,7 +8,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from services.soil3.cloud_strategy.validator import (
+from services.soil3.common.validator import (
     fingerprint,
     is_canonical_timestamp,
     normalize_timestamp,

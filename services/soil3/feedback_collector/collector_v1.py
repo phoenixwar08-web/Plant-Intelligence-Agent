@@ -13,7 +13,7 @@ import time
 import uuid
 from typing import Any, Callable, Dict, Optional
 
-from services.soil3.cloud_strategy.validator import parse_timestamp
+from services.soil3.common.validator import parse_timestamp
 from services.soil3.episode.episode_v1 import EpisodeStore
 from services.soil3.feedback_collector.action_receipt_v1 import (
     ActionReceiptStore,

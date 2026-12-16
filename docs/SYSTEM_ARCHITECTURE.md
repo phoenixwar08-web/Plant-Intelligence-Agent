@@ -1,16 +1,22 @@
 # System architecture
 
+> **System Design `2.0.0` Active Architecture Notice**:
+> `services/soil3/pluggable_adapter/` (exposed via `services/soil3/agent_runtime/runtime_v2.py` and `services/soil3/phase3_bridge/policy_bridge_v2.py`) is now the **primary edge-cloud decision architecture** (frozen `Qwen3.5-4B` backbone + per-plant 4-module pluggable `.gguf` adapters + Three Rulers aligned with `vision.v1` + Cloud 4-Hands toolbox + Unified Policy Config + 4-dim `ShadowGateV2`).
+> Legacy v1 cloud-chain modules (`cloud_trigger`, `cloud_gate`, `cloud_strategy`, `runner`) are **deprecated (compat-only)** for existing `phase3` / `episode` / `feedback` / regression imports and must not be extended for new features. `Phase1 → Phase2 → Phase3 → ActuatorLayer → MQTT → ESP32` remains the sole execution and hardware safety authority.
+
 ## Module responsibilities
 
 | Module | Responsibility |
 | --- | --- |
+| **Pluggable Adapter (`2.0.0` Primary)** | Edge-first frozen-backbone multi-plugin routing (`PluginRegistry`), Three Rulers (`BotanicalPriorRuler`, `SoilVisionCostRuler`, `RootCauseReceiptRuler`), Cloud 4-Hands (`CloudToolbox`), Unified Policy Config (`UnifiedPolicyManager`), New-Problem Archive auto-incubation, and 4-dim `ShadowGateV2`. |
+| **Phase3 Policy Bridge v2 (`2.0.0` Primary)** | Consumes `UnifiedPolicyManager` (Hardware Guardrails > Human > Cloud Bounded Override w/ TTL > Local Default) and produces Phase3-safe directives without ever bypassing hardware safety limits. |
 | State | Normalize current sensor, environment, irrigation, and safety facts. |
-| Cloud Invocation Trigger | Compare factual Decision Context changes and admit or suppress cloud work; it never decides irrigation or replaces Gate/Phase3. |
-| Vision | Convert a captured plant image into structured visual facts. |
-| Cloud Strategy | Accept only model-authored decision fields, locally bind them to the current State, and propose structured, non-executing care actions. |
-| Validator | Reject malformed, unknown, or invalid strategy content. |
-| Gate | Apply the small set of cloud-side admission and exploration constraints. |
-| Runner | Persist and progress approved strategy steps; initially dry-run only. |
+| Cloud Invocation Trigger *(v1 legacy · deprecated)* | Legacy v1 shadow trigger kept for backward compatibility only; superseded by `pluggable_adapter`. |
+| Vision | Convert a captured plant image into structured visual facts (`vision.v1`, read-only upstream source). |
+| Cloud Strategy *(v1 legacy · deprecated)* | Legacy v1 proposal chain kept for validator/regression compatibility only; superseded by `pluggable_adapter`. |
+| Validator *(v1 legacy · compat)* | Shared timestamp/fingerprint validator utilities retained for compatibility. |
+| Gate *(v1 legacy · deprecated)* | Legacy v1 cloud admission gate kept for regression compatibility only; superseded by `pluggable_adapter`. |
+| Runner *(v1 legacy · deprecated)* | Legacy v1 dry-run runner kept for compatibility only; superseded by `pluggable_adapter`. |
 | Phase3 Bridge | Revalidate Strategy, Gate, and Runner bindings and produce only a zero-argument handoff to Phase3's formal cycle interface. V1 is verification-only. |
 | Controlled Execution | Reload the persisted Trace-bound State/Strategy/Gate/Runner/Bridge/Episode chain, reverify it through the public Bridge, consume one exact Owner approval, invoke only the formal Phase3 cycle, and persist an at-most-once factual receipt. |
 | Phase3 | Final safety and irrigation decision authority. |

@@ -11,7 +11,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, List
 
-from services.soil3.cloud_strategy.validator import (
+from services.soil3.common.validator import (
     StrategyValidator,
     fingerprint,
     normalize_timestamp,
