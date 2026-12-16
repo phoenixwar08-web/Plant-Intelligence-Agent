@@ -1,0 +1,30 @@
+{
+  "backbone": "D:\\Models\\gguf\\Qwen3.5-4B-Q4_K_M.gguf",
+  "dual_plugin_hot_swap_restore_max_abs_diff": 0.0,
+  "bit_exact_restored": true,
+  "plugin_a_soil3_blind_n40_native": {
+    "n": 40,
+    "tp": 15,
+    "tn": 16,
+    "fp": 1,
+    "fn": 8,
+    "acc": 0.775,
+    "bal_acc": 0.7967,
+    "recall": 0.6522,
+    "specificity": 0.9412,
+    "f1": 0.7692
+  },
+  "plugin_b_0_1_0_soil3_multimodal_n44_native": {
+    "n": 44,
+    "tp": 30,
+    "tn": 13,
+    "fp": 0,
+    "fn": 1,
+    "acc": 0.9773,
+    "bal_acc": 0.9839,
+    "recall": 0.9677,
+    "specificity": 1.0,
+    "f1": 0.9836
+  },
+  "elapsed_s": 311.0
+}

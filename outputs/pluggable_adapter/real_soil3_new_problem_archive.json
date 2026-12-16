@@ -1,0 +1,1085 @@
+{
+  "incubation_threshold": 20,
+  "hard_case_queues": {},
+  "new_problem_clusters": {
+    "soil3.soil_vision_conflict_or_probe_drift": [
+      {
+        "case_id": "ev_S3_302",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-22 21:22:09",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "pre_m": 33.8,
+          "actual_rise": 0.4,
+          "vision_state": "obvious_abnormality",
+          "wilting": true,
+          "yellowing": "mild",
+          "browning": "moderate",
+          "vision_diff_h": 2.88
+        }
+      },
+      {
+        "case_id": "vis_c803b2ca-317",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-22T08:40:22.291893Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 35.7,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_a6ebc26b-541",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-22T18:29:16.777023Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 34.0,
+          "vision_state": "obvious_abnormality",
+          "wilting": true,
+          "yellowing": "mild",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_406235fc-dcc",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-26T03:39:44.095629Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 2.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 36.25,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_6fdba963-eed",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-03T06:09:44.747141Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 41.2,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_76a11c0e-3c0",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-03T07:28:54.332589Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 42.2,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_c50a15c9-acc",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-03T08:48:08.960844Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 42.2,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_04f022a8-473",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-03T19:51:50.370786Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 42.2,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_8f37aa20-c4b",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-05T22:20:19.671680Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 40.15,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_d24cb5c8-55c",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-05T23:35:24.513644Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 40.15,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_8ccc1abb-ed1",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-06T00:37:38.806173Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 2.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 40.15,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_7da9a489-e97",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-07T05:39:40.528389Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 37.7,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_de0ed0b2-7f7",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-07T06:48:29.246995Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 37.7,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_6dacc6d8-d92",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-07T12:13:57.025555Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 37.7,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_540c1a74-674",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-07T15:44:20.181000Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 37.7,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_d2b6328b-c98",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-07T22:40:11.758763Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 37.7,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_42414147-dfd",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-08T04:45:45.529844Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 37.7,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_db885fa9-8db",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-09T01:00:35.056674Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 38.2,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_1f610a88-a1b",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-09T01:18:05.229172Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 38.2,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_1e18b0a4-0c5",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-09T02:07:03.727911Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 38.2,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_5e62b937-b6c",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-09T02:33:08.794398Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 38.2,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_288f6dc9-331",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-09T06:03:24.675865Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 38.2,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_8f7fa299-865",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-09T07:05:12.638827Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 38.2,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_86466617-90c",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-09T08:38:43.763018Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 38.2,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_3781f9f4-0e9",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-11T01:17:56.047377Z",
+        "problem_cluster": "soil_vision_conflict_or_probe_drift",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 3.0,
+        "flags": [
+          "soil_vision_conflict_stress_despite_moist_soil",
+          "failed_to_trigger_check_on_multimodal_conflict"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 33.3,
+          "vision_state": "obvious_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      }
+    ],
+    "soil3.visual_deterioration_alert": [
+      {
+        "case_id": "vis_fd7da026-847",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-18T07:43:02.396858Z",
+        "problem_cluster": "visual_deterioration_alert",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.8,
+        "flags": [
+          "visual_state_worsened_vs_previous",
+          "missed_visual_deterioration"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 35.55,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "mild",
+          "change_vs_previous": "worsened"
+        }
+      },
+      {
+        "case_id": "vis_de3331aa-a5a",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-23T00:39:32.999402Z",
+        "problem_cluster": "visual_deterioration_alert",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.8,
+        "flags": [
+          "visual_state_worsened_vs_previous",
+          "missed_visual_deterioration"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 34.0,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "mild",
+          "change_vs_previous": "worsened"
+        }
+      }
+    ],
+    "soil3.chronic_foliar_stress_or_root_issue": [
+      {
+        "case_id": "vis_21609bca-c63",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-21T04:09:34.431864Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 39.9,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_e3f9a50e-edf",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-21T11:56:08.757132Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 39.9,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_0fa9fbb1-c85",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-21T22:50:40.731999Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 39.9,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_ac9fa9c1-f4d",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-22T05:34:45.839536Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 35.7,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_5648e612-070",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-22T14:23:46.110502Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 35.7,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_5e098ba5-218",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-24T00:14:37.746620Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 37.95,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_708f3b1e-d47",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-24T09:28:10.298576Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 37.95,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_4c561975-43f",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-25T05:38:44.183761Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 37.95,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_2040bb17-472",
+        "plant_id": "soil3",
+        "timestamp": "2026-11-26T02:56:23.594516Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 36.25,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_96886b5b-433",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-03T10:09:10.002347Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 42.2,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_2d121846-21c",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-03T14:37:51.683812Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 42.2,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_06bee85b-02e",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-03T23:02:55.103418Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 42.2,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_1bfb99f7-8db",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-07T04:38:15.557183Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 37.7,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_947b640a-89e",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-07T06:13:20.750767Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 37.7,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_89f87b9a-d24",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-07T10:58:46.342987Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 37.7,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_ccb0d97c-258",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-09T02:02:30.629048Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 38.2,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_fd61ec45-278",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-09T02:38:08.948778Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 38.2,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_5bdf640a-b89",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-10T05:23:31.257026Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 39.45,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_9f2fe00a-fe3",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-10T06:14:32.825172Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 39.45,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_191590cb-ef2",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-10T07:36:05.009356Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 39.45,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_f333b3db-c01",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-11T04:23:14.465666Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 33.3,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "mild",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_6d2a8f09-09b",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-11T16:39:42.815652Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 33.3,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "moderate",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      },
+      {
+        "case_id": "vis_13cb1650-47d",
+        "plant_id": "soil3",
+        "timestamp": "2026-12-11T17:54:46.857373Z",
+        "problem_cluster": "chronic_foliar_stress_or_root_issue",
+        "ruler_name": "ruler_2_soil_vision_cost",
+        "cost": 1.2,
+        "flags": [
+          "foliar_yellowing_browning_under_adequate_soil",
+          "ignored_moderate_foliar_stress"
+        ],
+        "quality_gate_passed": true,
+        "summary": {
+          "est_soil": 33.3,
+          "vision_state": "mild_abnormality",
+          "wilting": false,
+          "yellowing": "mild",
+          "browning": "moderate",
+          "change_vs_previous": "stable"
+        }
+      }
+    ]
+  },
+  "incubation_specs": [
+    {
+      "cluster_key": "soil3.soil_vision_conflict_or_probe_drift",
+      "plant_id": "soil3",
+      "proposed_plugin_type": "soil_vision_conflict_or_probe_drift",
+      "initial_version": "0.1.0",
+      "assigned_ruler": "ruler_2_soil_vision_cost",
+      "admitted_cases": 20,
+      "recommended_architecture": "blk31_4mod_r8",
+      "status": "ready_for_offline_training"
+    },
+    {
+      "cluster_key": "soil3.chronic_foliar_stress_or_root_issue",
+      "plant_id": "soil3",
+      "proposed_plugin_type": "chronic_foliar_stress_or_root_issue",
+      "initial_version": "0.1.0",
+      "assigned_ruler": "ruler_2_soil_vision_cost",
+      "admitted_cases": 20,
+      "recommended_architecture": "blk31_4mod_r8",
+      "status": "ready_for_offline_training"
+    }
+  ]
+}

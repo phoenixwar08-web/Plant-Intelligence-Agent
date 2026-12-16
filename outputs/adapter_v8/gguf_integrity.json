@@ -1,0 +1,24 @@
+{
+  "file": "soil3_v8_guided.gguf",
+  "bytes": 1344224,
+  "version": 3,
+  "n_tensors": 8,
+  "total_params": 335872,
+  "kvs": {
+    "general.architecture": "qwen35",
+    "general.type": "adapter",
+    "adapter.type": "lora",
+    "adapter.lora.alpha": 8.0
+  },
+  "tensor_names": [
+    "blk.31.attn_output.weight.lora_a",
+    "blk.31.attn_output.weight.lora_b",
+    "blk.31.ffn_gate.weight.lora_a",
+    "blk.31.ffn_gate.weight.lora_b",
+    "blk.31.ffn_up.weight.lora_a",
+    "blk.31.ffn_up.weight.lora_b",
+    "blk.31.ffn_down.weight.lora_a",
+    "blk.31.ffn_down.weight.lora_b"
+  ],
+  "integrity_passed": true
+}

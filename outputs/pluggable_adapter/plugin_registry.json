@@ -1,0 +1,90 @@
+{
+  "backbone_id": "Qwen3.5-4B-Q4_K_M",
+  "known_plugin_types": {
+    "weak_response_check": {
+      "slot": "Plugin A",
+      "ruler": "ruler_1_physical_prior",
+      "description": "浇前弱响应异常风险核查"
+    },
+    "soil_vision_timing": {
+      "slot": "Plugin B",
+      "ruler": "ruler_2_soil_vision_joint",
+      "description": "土壤+视觉双模态联合状态与时机判断"
+    },
+    "fault_root_cause": {
+      "slot": "Plugin C",
+      "ruler": "ruler_3_root_cause_receipt",
+      "description": "故障根因排查辅助"
+    }
+  },
+  "plugins": [
+    {
+      "plant_id": "soil3",
+      "plugin_type": "weak_response_check",
+      "version": "1.2.0",
+      "data_snapshot": "20261213",
+      "gguf_path": "D:\\app\\codex\\Plant-Intelligence-Agent\\outputs\\adapter_v7\\soil3_check_active.gguf",
+      "architecture": "blk31_attn_r4",
+      "trainable_params": 26624,
+      "shadow_gate_passed": true,
+      "native_verified": true,
+      "metrics": {
+        "soil3_blind_bal_acc": 0.775
+      },
+      "active": false
+    },
+    {
+      "plant_id": "soil2",
+      "plugin_type": "weak_response_check",
+      "version": "1.2.0",
+      "data_snapshot": "20261213",
+      "gguf_path": "D:\\app\\codex\\Plant-Intelligence-Agent\\outputs\\adapter_v7\\soil2_check.gguf",
+      "architecture": "blk31_attn_r4",
+      "trainable_params": 26624,
+      "shadow_gate_passed": true,
+      "native_verified": true,
+      "metrics": {
+        "soil2_future_acc": 0.944
+      },
+      "active": true
+    },
+    {
+      "plant_id": "soil3",
+      "plugin_type": "weak_response_check",
+      "version": "2.0.0",
+      "data_snapshot": "20261215",
+      "gguf_path": "D:\\app\\codex\\Plant-Intelligence-Agent\\outputs\\adapter_v8\\soil3_v8_guided.gguf",
+      "architecture": "blk31_4mod_r8",
+      "trainable_params": 335872,
+      "shadow_gate_passed": true,
+      "native_verified": true,
+      "metrics": {
+        "native_acc": 0.775,
+        "native_bal_acc": 0.7967,
+        "native_f1": 0.7692,
+        "bit_exact_restore": true
+      },
+      "active": true
+    },
+    {
+      "plant_id": "soil3",
+      "plugin_type": "soil_vision_timing",
+      "version": "2.0.0",
+      "data_snapshot": "20261127",
+      "gguf_path": "D:\\app\\codex\\Plant-Intelligence-Agent\\outputs\\pluggable_adapter\\plugin_b_artifacts\\soil3_soil_vision_0.1.0_20261127.gguf",
+      "architecture": "blk31_4mod_r8",
+      "trainable_params": 335872,
+      "shadow_gate_passed": true,
+      "native_verified": true,
+      "metrics": {
+        "native_acc": 0.9773,
+        "native_bal_acc": 0.9839,
+        "native_recall": 0.9677,
+        "native_spec": 1.0,
+        "native_f1": 0.9836,
+        "bit_exact_restore": true
+      },
+      "active": true
+    }
+  ]
+}
