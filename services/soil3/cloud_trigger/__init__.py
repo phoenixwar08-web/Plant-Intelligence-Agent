@@ -1,4 +1,7 @@
-"""Observation-only Cloud Invocation Trigger for soil3 Shadow evaluation."""
+"""DEPRECATED (v1 legacy — compat-only). Superseded by `services.soil3.pluggable_adapter` (System Design 2.0.0)."""
+
+LEGACY_V1_DEPRECATED = True
+SUPERSEDED_BY = "services.soil3.pluggable_adapter"
 
 from .context_v1 import build_decision_context, semantic_projection
 from .evaluator_v1 import (
