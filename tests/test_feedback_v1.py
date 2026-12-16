@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from services.soil3.cloud_strategy.validator import is_canonical_timestamp
+from services.soil3.common.validator import is_canonical_timestamp
 from services.soil3.episode.episode_v1 import EpisodeError, EpisodeStore
 from services.soil3.feedback.feedback_v1 import (
     ASSESSMENT_KEYS,

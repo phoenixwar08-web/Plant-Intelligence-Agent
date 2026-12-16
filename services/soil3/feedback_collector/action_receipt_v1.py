@@ -17,7 +17,7 @@ import uuid
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Union
 
-from services.soil3.cloud_strategy.validator import normalize_timestamp
+from services.soil3.common.validator import normalize_timestamp
 from services.soil3.telemetry.common import load_json
 
 

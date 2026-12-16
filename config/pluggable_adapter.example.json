@@ -1,0 +1,16 @@
+{
+  "system_version": "2.0.0",
+  "device_code": "soil3",
+  "species": "rose",
+  "local_backbone_gguf": "/path/to/Qwen3.5-4B-Q4_K_M.gguf",
+  "local_backbone_env": "LOCAL_BACKBONE_GGUF",
+  "plugin_registry_path": "services/soil3/pluggable_adapter/plugin_registry.json",
+  "adapters_dir": "services/soil3/pluggable_adapter/adapters",
+  "hardware_guardrails": {
+    "max_single_dose_s": 12.0,
+    "max_daily_dose_s": 30.0,
+    "min_cooldown_min": 25,
+    "corridor_target_low_min": 25.0,
+    "corridor_target_low_max": 38.0
+  }
+}

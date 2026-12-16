@@ -1,4 +1,4 @@
-﻿"""
+"""
 Shadow Gate v2 — 4-Dimensional Joint Scorecard (2.0.0).
 
 Judges whether an updated adapter (after sudden new data + real `vision.v1` observations)

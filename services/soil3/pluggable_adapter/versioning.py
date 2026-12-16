@@ -1,4 +1,4 @@
-﻿"""
+"""
 System Design Semantic Versioning (x.y.z) decoupled from data snapshots (YYYYMMDD).
 
 Rules:

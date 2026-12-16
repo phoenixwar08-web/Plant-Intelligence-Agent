@@ -1,4 +1,4 @@
-﻿"""
+"""
 The Three Rulers Evaluation System (2.0.0) — aligned with real `vision.v1` JSON records.
 
 Ruler 1: BotanicalPriorRuler   — Objective physical moisture rise vs botanical prior + per-plant calibration.

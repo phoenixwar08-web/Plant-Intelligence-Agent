@@ -1,4 +1,4 @@
-﻿"""
+"""
 Unresolved New-Problem Archive & Auto-Incubation Engine.
 When an existing plugin still fails or encounters an out-of-scope failure:
   1. If the problem belongs to a known plugin type -> routes to that plant's hard-case pool

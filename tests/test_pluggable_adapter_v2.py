@@ -8,7 +8,6 @@ from pathlib import Path
 
 import pytest
 
-from services.soil3 import cloud_gate, cloud_strategy, cloud_trigger, runner
 from services.soil3.agent_runtime import EdgeInferenceSignal, PluggableAgentRuntimeV2
 from services.soil3.phase3_bridge import Phase3PolicyBridgeV2
 from services.soil3.pluggable_adapter import (
@@ -30,11 +29,19 @@ from services.soil3.pluggable_adapter import (
 )
 
 
-def test_v1_conflicting_modules_marked_deprecated_in_favor_of_v2() -> None:
+def test_v1_conflicting_modules_physically_removed_and_v2_adapters_bundled() -> None:
     assert SYSTEM_DESIGN_VERSION == "2.0.0"
-    for mod in (cloud_trigger, cloud_gate, cloud_strategy, runner):
-        assert getattr(mod, "LEGACY_V1_DEPRECATED", False) is True
-        assert getattr(mod, "SUPERSEDED_BY", "") == "services.soil3.pluggable_adapter"
+    soil3_dir = Path(__file__).resolve().parents[1] / "services" / "soil3"
+    for removed in ("cloud_trigger", "cloud_gate", "cloud_strategy", "runner", "historical_regression"):
+        assert not (soil3_dir / removed).exists(), f"Legacy v1 module {removed} should be deleted"
+
+    pa_dir = soil3_dir / "pluggable_adapter"
+    reg = PluginRegistry(pa_dir / "plugin_registry.json")
+    for ptype in ("weak_response_check", "soil_vision_timing"):
+        routed = reg.route("soil3", ptype)
+        assert routed["mode"] == "native_plant_adapter"
+        gguf_file = pa_dir / routed["gguf_path"]
+        assert gguf_file.exists() and gguf_file.stat().st_size > 1_000_000
 
 
 def test_system_design_semver_decoupled_from_data_snapshot() -> None:

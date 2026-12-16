@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from services.soil3.cloud_strategy.validator import fingerprint, normalize_timestamp, parse_timestamp
+from services.soil3.common.validator import fingerprint, normalize_timestamp, parse_timestamp
 from services.soil3.feedback_collector.action_receipt_v1 import ActionReceiptStore
 from services.soil3.feedback_collector.action_receipt_v1 import default_feedback_action_receipt_dir
 from services.soil3.phase3_bridge import Phase3Bridge

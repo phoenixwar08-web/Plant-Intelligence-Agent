@@ -1,4 +1,4 @@
-﻿"""
+"""
 Multi-Plugin Registry & Per-Plant Router (1 Frozen Backbone + N Pluggable .gguf Adapters).
 Strictly enforces:
   - Plant isolation (soil3 and soil2 never share mutable hard-case pools or weights).

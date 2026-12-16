@@ -6507,7 +6507,7 @@ class DecisionBrain:
                     if isinstance(value, dict) and isinstance(value.get("active"), bool):
                         return value["active"]
                     return None
-                from services.soil3.cloud_trigger.context_v1 import _active_state
+                from services.soil3.common.active_state import _active_state
                 now = datetime.now(timezone.utc)
                 def timed_guard(name):
                     value = state.get(name, False)

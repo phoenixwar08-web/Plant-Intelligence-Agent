@@ -1,4 +1,4 @@
-﻿"""
+"""
 Cloud LLM 4-Hands Toolbox (2.0.0).
 
 Equips the Cloud LLM with four strictly scoped hands when local Qwen3.5-4B + adapters escalate:

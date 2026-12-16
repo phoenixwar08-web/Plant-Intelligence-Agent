@@ -1,4 +1,4 @@
-﻿"""
+"""
 Unified Care Policy Configuration & Phase3 Single-Exit Arbitration (2.0.0).
 
 Separates:

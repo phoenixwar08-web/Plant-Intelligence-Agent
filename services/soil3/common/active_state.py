@@ -13,7 +13,7 @@ from services.soil3.feedback_collector.action_receipt_v1 import (
     ActionReceiptStore,
     episode_id_for_receipt,
 )
-from services.soil3.cloud_strategy.validator import parse_timestamp
+from .validator import parse_timestamp
 from services.soil3.state.state_v1 import (
     PHASE3_OPTIONAL_SAFETY_FLAG_KEYS,
     PHASE3_SAFETY_FLAG_KEYS,

@@ -8,6 +8,17 @@ from pathlib import Path
 from services.soil3.phase3.model_proposal import PumpBudget
 
 
+class _Phase3MethodHelper:
+    def method(self, class_name, method_name, namespace):
+        import ast
+        path = Path(__file__).resolve().parents[1] / "services/soil3/phase3/decision_brain.py"
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        cls = next(x for x in tree.body if isinstance(x, ast.ClassDef) and x.name == class_name)
+        fn = next(x for x in cls.body if isinstance(x, ast.FunctionDef) and x.name == method_name)
+        module = ast.Module(body=[ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0), fn], type_ignores=[])
+        exec(compile(ast.fix_missing_locations(module), str(path), "exec"), namespace)
+        return namespace[method_name]
+
 class PumpBudgetTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -75,13 +86,12 @@ class PumpBudgetTests(unittest.TestCase):
         import math
         from types import SimpleNamespace
         from unittest.mock import Mock
-        from test_ai_phase3_policy import Phase3IntegrationTests
         self.seed([{'source': 'manual', 'seconds': 30, 'completed_at': self.now - 100}])
         limits = {'WATER_SEC_MAX_HARD': 30, 'SCRIPT_AI_ENABLED': False,
                   'MODEL_PROPOSAL_ENABLED': False, 'MODEL_PROPOSAL_BUDGET_24H_SEC': 30}
         actuator = SimpleNamespace(cfg=SimpleNamespace(get_constant=limits.get),
                                    _publish_pump=Mock(), _force_pump_off=Mock())
-        method = Phase3IntegrationTests().method('ActuatorLayer', '_activate_pump', dict(
+        method = _Phase3MethodHelper().method('ActuatorLayer', '_activate_pump', dict(
             math=math, PumpExecutionError=ValueError, logger=Mock(), Path=Path,
             FILE_PATHS={'SYSTEM_STATE': self.path.parent/'system_state.json'},
             time=SimpleNamespace(time=lambda: self.now)))
@@ -96,10 +106,9 @@ class PumpBudgetTests(unittest.TestCase):
         import math
         from types import SimpleNamespace
         from unittest.mock import Mock
-        from test_ai_phase3_policy import Phase3IntegrationTests
         actuator = SimpleNamespace(cfg=SimpleNamespace(get_constant=lambda name: 30),
                                    _publish_pump=Mock(), _force_pump_off=Mock())
-        method = Phase3IntegrationTests().method('ActuatorLayer', '_activate_pump', dict(
+        method = _Phase3MethodHelper().method('ActuatorLayer', '_activate_pump', dict(
             math=math, PumpExecutionError=ValueError, logger=Mock(), Path=Path,
             FILE_PATHS={'SYSTEM_STATE': self.path.parent/'system_state.json'},
             time=SimpleNamespace(time=lambda: self.now)))
@@ -112,12 +121,11 @@ class PumpBudgetTests(unittest.TestCase):
         import math
         from types import SimpleNamespace
         from unittest.mock import Mock
-        from test_ai_phase3_policy import Phase3IntegrationTests
         self.seed()
         self.path.rename(self.path.parent/'watering_budget.sqlite')
         actuator = SimpleNamespace(cfg=SimpleNamespace(get_constant=lambda name: 30),
             _publish_pump=Mock(), _force_pump_off=Mock(side_effect=RuntimeError('OFF failed')))
-        method = Phase3IntegrationTests().method('ActuatorLayer', '_activate_pump', dict(
+        method = _Phase3MethodHelper().method('ActuatorLayer', '_activate_pump', dict(
             math=math, PumpExecutionError=ValueError, logger=Mock(), Path=Path,
             FILE_PATHS={'SYSTEM_STATE': self.path.parent/'system_state.json'},
             time=SimpleNamespace(time=lambda: self.now, sleep=Mock()),
@@ -135,7 +143,6 @@ class PumpBudgetTests(unittest.TestCase):
         import math
         from types import SimpleNamespace, MethodType
         from unittest.mock import Mock
-        from test_ai_phase3_policy import Phase3IntegrationTests
         self.seed()
         self.path.rename(self.path.parent/'watering_budget.sqlite')
         limits = {'WATER_SEC_MAX_HARD': 30, 'MODEL_PROPOSAL_BUDGET_24H_SEC': 30,
@@ -150,7 +157,7 @@ class PumpBudgetTests(unittest.TestCase):
             FILE_PATHS={'SYSTEM_STATE': self.path.parent/'system_state.json'},
             time=SimpleNamespace(time=lambda: self.now, sleep=Mock()),
             _utc_timestamp=lambda: 'test', _update_system_state=Mock())
-        helper = Phase3IntegrationTests()
+        helper = _Phase3MethodHelper()
         for name in ['_publish_pump', '_force_pump_off']:
             setattr(actuator, name, MethodType(helper.method('ActuatorLayer', name, namespace), actuator))
         method = helper.method('ActuatorLayer', '_activate_pump', namespace)
@@ -179,8 +186,7 @@ class PumpBudgetTests(unittest.TestCase):
         import math
         from types import SimpleNamespace
         from unittest.mock import Mock
-        from test_ai_phase3_policy import Phase3IntegrationTests
-        method = Phase3IntegrationTests().method('ActuatorLayer', '_activate_pump', dict(
+        method = _Phase3MethodHelper().method('ActuatorLayer', '_activate_pump', dict(
             math=math, PumpExecutionError=ValueError, logger=Mock()))
         actuator = SimpleNamespace(cfg=SimpleNamespace(get_constant=lambda name: 30),
                                    _publish_pump=Mock())
@@ -191,14 +197,13 @@ class PumpBudgetTests(unittest.TestCase):
         import math
         from types import SimpleNamespace
         from unittest.mock import Mock
-        from test_ai_phase3_policy import Phase3IntegrationTests
         self.seed()
         self.path.rename(self.path.parent/'watering_budget.sqlite')
         limits = {'WATER_SEC_MAX_HARD': 30, 'SCRIPT_AI_ENABLED': True,
                   'MODEL_PROPOSAL_BUDGET_24H_SEC': 30}
         actuator = SimpleNamespace(cfg=SimpleNamespace(get_constant=limits.get),
                                    _publish_pump=Mock(), _force_pump_off=Mock())
-        method = Phase3IntegrationTests().method('ActuatorLayer', '_activate_pump', dict(
+        method = _Phase3MethodHelper().method('ActuatorLayer', '_activate_pump', dict(
             math=math, PumpExecutionError=ValueError, logger=Mock(), Path=Path,
             FILE_PATHS={'SYSTEM_STATE': self.path.parent/'system_state.json'},
             time=SimpleNamespace(time=lambda: self.now, sleep=Mock()),
