@@ -116,6 +116,17 @@ OBSERVATION_FIELDS = frozenset(
 # Evidence fields of one zone, excluding quality, state, change and confidence.
 _ASSESSABLE_FIELDS = (*SEVERITY_FIELDS, "leaf_spread", "wilting")
 
+# Optional additive single-frame horticultural fields (care quality standard v1.0).
+EXTENDED_OBSERVATION_FIELDS = frozenset(
+    {
+        "visual_quality_score",
+        "turgor_level",
+        "new_growth_visible",
+    }
+)
+
+OPTIONAL_RECORD_FIELDS = EXTENDED_OBSERVATION_FIELDS | {"rgb_indices"}
+
 # The persisted record: the model's observations plus server-side provenance.
 REQUIRED_FIELDS = OBSERVATION_FIELDS | {
     "schema_version",
@@ -142,6 +153,10 @@ _VISUAL_STATE = frozenset(
     {"normal", "mild_abnormality", "obvious_abnormality", "severe_abnormality", "unavailable"}
 )
 _CHANGE = frozenset({"improved", "stable", "worsened", "unknown"})
+_TURGOR_LEVEL = frozenset({"upright", "slightly_drooping", "drooping", "wilted"})
+_RGB_INDEX_FIELDS = frozenset(
+    {"gcc", "exg", "pla_ratio", "yellow_brown_ratio", "brightness_mean", "pixel_count"}
+)
 _RUN_FIELDS = frozenset({
     "schema_version", "run_id", "device_code", "created_at", "status", "frame_id", "outcomes"
 })
@@ -319,10 +334,34 @@ def validate_vision_run_manifest(value: Any) -> dict[str, Any]:
 def _consistent_with_no_target(value: Mapping[str, Any]) -> bool:
     return (
         all(value[key] is None for key in _ASSESSABLE_FIELDS)
+        and all(value.get(key) is None for key in EXTENDED_OBSERVATION_FIELDS)
         and value["confidence"] is None
         and value["overall_visual_state"] == "unavailable"
         and value["change_vs_previous"] == "unknown"
     )
+
+
+def _valid_visual_quality_score(value: Any) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return False
+    score = float(value)
+    return 1.0 <= score <= 5.0 and abs(score * 2.0 - round(score * 2.0)) <= 1e-6
+
+
+def _valid_rgb_indices(value: Any) -> bool:
+    if not isinstance(value, Mapping) or set(value) != _RGB_INDEX_FIELDS:
+        return False
+    pc = value["pixel_count"]
+    if isinstance(pc, bool) or not isinstance(pc, int) or pc <= 0:
+        return False
+    for key in ("gcc", "pla_ratio", "yellow_brown_ratio", "brightness_mean"):
+        v = value[key]
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or not (0.0 <= float(v) <= 1.0):
+            return False
+    exg = value["exg"]
+    if isinstance(exg, bool) or not isinstance(exg, (int, float)) or not math.isfinite(exg) or not (-2.0 <= float(exg) <= 2.0):
+        return False
+    return True
 
 
 def _valid_confidence(value: Any) -> bool:
@@ -355,7 +394,10 @@ def _validate_observation_consistency(value: Mapping[str, Any]) -> None:
 
 def validate_vision_record(value: Mapping[str, Any]) -> dict[str, Any]:
     """Return a validated copy of one persisted Vision V1 zone observation."""
-    if not isinstance(value, Mapping) or set(value) != REQUIRED_FIELDS:
+    if (
+        not isinstance(value, Mapping)
+        or not (REQUIRED_FIELDS <= set(value) <= (REQUIRED_FIELDS | OPTIONAL_RECORD_FIELDS))
+    ):
         raise VisionValidationError()
     if value["schema_version"] != "vision.v1":
         raise VisionValidationError()
@@ -403,6 +445,16 @@ def validate_vision_record(value: Mapping[str, Any]) -> dict[str, Any]:
         raise VisionValidationError()
     if value["confidence"] is not None and not _valid_confidence(value["confidence"]):
         raise VisionValidationError()
+    if "visual_quality_score" in value and value["visual_quality_score"] is not None:
+        if not _valid_visual_quality_score(value["visual_quality_score"]):
+            raise VisionValidationError()
+    if "turgor_level" in value and not _valid_nullable_enum(value["turgor_level"], _TURGOR_LEVEL):
+        raise VisionValidationError()
+    if "new_growth_visible" in value and not _valid_nullable_boolean(value["new_growth_visible"]):
+        raise VisionValidationError()
+    if "rgb_indices" in value and value["rgb_indices"] is not None:
+        if not _valid_rgb_indices(value["rgb_indices"]):
+            raise VisionValidationError()
     if not _valid_model(value["model"]):
         raise VisionValidationError()
     if value["previous_image_id"] is None and value["change_vs_previous"] != "unknown":
