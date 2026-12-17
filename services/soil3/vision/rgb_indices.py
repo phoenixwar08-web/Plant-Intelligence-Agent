@@ -11,7 +11,12 @@ import io
 from typing import Any
 
 import numpy as np
-from PIL import Image, UnidentifiedImageError
+
+try:
+    from PIL import Image, UnidentifiedImageError
+except ModuleNotFoundError:  # pragma: no cover - optional in minimal CI runners
+    Image = None
+    UnidentifiedImageError = OSError
 
 
 def _rgb_to_hsv_np(rgb: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -90,7 +95,7 @@ def compute_rgb_indices_from_bytes(
     max_side: int = 512,
 ) -> dict[str, Any] | None:
     """Decode JPEG/PNG crop bytes via Pillow and return deterministic RGB indices, or None."""
-    if not image_bytes:
+    if not image_bytes or Image is None:
         return None
     try:
         with Image.open(io.BytesIO(image_bytes)) as img:

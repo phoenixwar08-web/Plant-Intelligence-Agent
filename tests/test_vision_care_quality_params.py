@@ -10,10 +10,14 @@ import unittest
 from uuid import uuid4
 
 import numpy as np
-from PIL import Image
+
+try:
+    from PIL import Image
+except ModuleNotFoundError:
+    Image = None
 
 from services.soil3.vision.qwen_vision import _PROMPT
-from services.soil3.vision.rgb_indices import compute_rgb_indices_from_bytes
+from services.soil3.vision.rgb_indices import compute_rgb_indices_from_array, compute_rgb_indices_from_bytes
 from services.soil3.vision.vision_capture import CapturedFrame, EvidenceStore
 from services.soil3.vision.vision_service import VisionService
 from services.soil3.vision.vision_v1 import (
@@ -24,11 +28,16 @@ from services.soil3.vision.vision_v1 import (
 )
 
 
-def _make_jpeg_bytes(color: tuple[int, int, int], patch: tuple[int, int, int] | None = None) -> bytes:
+def _make_rgb_array(color: tuple[int, int, int], patch: tuple[int, int, int] | None = None) -> np.ndarray:
     arr = np.full((240, 320, 3), 120, dtype=np.uint8)
     arr[40:200, 60:260] = color
     if patch is not None:
         arr[40:120, 60:260] = patch
+    return arr
+
+
+def _make_jpeg_bytes(color: tuple[int, int, int], patch: tuple[int, int, int] | None = None) -> bytes:
+    arr = _make_rgb_array(color, patch)
     buf = io.BytesIO()
     Image.fromarray(arr, mode="RGB").save(buf, format="JPEG", quality=92)
     return buf.getvalue()
@@ -77,48 +86,44 @@ class VisionCareQualityParamsTests(unittest.TestCase):
             self.assertIn(field, _PROMPT)
         self.assertNotIn("healthy", _PROMPT)
 
-    def test_rgb_indices_distinguish_green_and_chlorotic_yellow(self):
-        green_jpg = _make_jpeg_bytes((40, 165, 50))
-        yellow_jpg = _make_jpeg_bytes((40, 165, 50), patch=(185, 165, 45))
+    def test_rgb_indices_array_distinguish_green_and_chlorotic_yellow(self):
+        idx_g = compute_rgb_indices_from_array(_make_rgb_array((40, 165, 50)))
+        idx_y = compute_rgb_indices_from_array(_make_rgb_array((40, 165, 50), patch=(185, 165, 45)))
 
-        idx_g = compute_rgb_indices_from_bytes(green_jpg)
-        idx_y = compute_rgb_indices_from_bytes(yellow_jpg)
-
-        self.assertIsNotNone(idx_g)
-        self.assertIsNotNone(idx_y)
         self.assertGreater(idx_g["gcc"], idx_y["gcc"])
         self.assertGreater(idx_g["pla_ratio"], idx_y["pla_ratio"])
         self.assertLess(idx_g["yellow_brown_ratio"], 0.02)
         self.assertGreater(idx_y["yellow_brown_ratio"], 0.35)
         self.assertIsNone(compute_rgb_indices_from_bytes(b"not-a-jpeg"))
 
+    @unittest.skipIf(Image is None, "Pillow not installed in minimal CI environment")
+    def test_rgb_indices_jpeg_bytes_decode(self):
+        idx_g = compute_rgb_indices_from_bytes(_make_jpeg_bytes((40, 165, 50)))
+        self.assertIsNotNone(idx_g)
+        self.assertGreater(idx_g["pla_ratio"], 0.4)
+
     def test_validate_vision_record_backward_compat_and_extended_fields(self):
-        # Legacy 17-field record still valid
         legacy = validate_vision_record(_base_record())
         self.assertEqual(legacy["schema_version"], "vision.v1")
 
-        # Extended 20-field + rgb_indices record valid
         ext = _base_record()
         ext["visual_quality_score"] = 4.5
         ext["turgor_level"] = "upright"
         ext["new_growth_visible"] = True
-        ext["rgb_indices"] = compute_rgb_indices_from_bytes(_make_jpeg_bytes((40, 165, 50)))
+        ext["rgb_indices"] = compute_rgb_indices_from_array(_make_rgb_array((40, 165, 50)))
         validated = validate_vision_record(ext)
         self.assertEqual(validated["visual_quality_score"], 4.5)
         self.assertEqual(validated["turgor_level"], "upright")
         self.assertTrue(validated["new_growth_visible"])
         self.assertIsNotNone(validated["rgb_indices"])
 
-        # Reject invalid 0.5 increment
-        bad = dict(ext, visual_quality_score=4.3)
         with self.assertRaises(VisionValidationError):
-            validate_vision_record(bad)
+            validate_vision_record(dict(ext, visual_quality_score=4.3))
 
-        # Reject unknown hallucinated field
-        hallucinated = dict(ext, random_extra=123)
         with self.assertRaises(VisionValidationError):
-            validate_vision_record(hallucinated)
+            validate_vision_record(dict(ext, random_extra=123))
 
+    @unittest.skipIf(Image is None, "Pillow not installed in minimal CI environment")
     def test_vision_service_attaches_extended_fields_and_rgb_indices(self):
         jpg = _make_jpeg_bytes((40, 165, 50))
 
