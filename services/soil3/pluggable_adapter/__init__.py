@@ -5,7 +5,6 @@ Primary active edge-cloud decision architecture replacing legacy v1
 (`cloud_trigger`, `cloud_gate`, `cloud_strategy`, `runner`).
 """
 from .archive_incubator import ArchivedProblemCase, NewProblemArchive
-from .care_advisor import BotanicalKnowledgeRetriever, CareAdvice, CareAdvisor, PlantCareProfile
 from .cloud_tools import BOTANICAL_PRIOR_DB, CloudToolbox, InspectionTicket
 from .policy_config import CarePolicyLayer, HardwareGuardrails, UnifiedPolicyManager
 from .registry import KNOWN_PLUGIN_TYPES, PluginRecord, PluginRegistry
@@ -28,11 +27,8 @@ __all__ = [
     "SYSTEM_DESIGN_VERSION",
     "ArchivedProblemCase",
     "BOTANICAL_PRIOR_DB",
-    "BotanicalKnowledgeRetriever",
     "BotanicalPrior",
     "BotanicalPriorRuler",
-    "CareAdvice",
-    "CareAdvisor",
     "CarePolicyLayer",
     "CloudToolbox",
     "EdgeInferenceSignal",
@@ -42,7 +38,6 @@ __all__ = [
     "InspectionTicket",
     "KNOWN_PLUGIN_TYPES",
     "NewProblemArchive",
-    "PlantCareProfile",
     "PluginRecord",
     "PluginRegistry",
     "PluggableAgentRuntimeV2",

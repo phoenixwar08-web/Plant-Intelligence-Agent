@@ -191,62 +191,44 @@ def test_runtime_v2_end_to_end_escalation_and_shadow_gate(tmp_path: Path) -> Non
     assert rep_pass.passed is True
 
 
-def test_cloud_botanical_search_for_new_species_and_dry_down_care_advisor(tmp_path: Path) -> None:
-    from services.soil3.pluggable_adapter import BotanicalKnowledgeRetriever, CareAdvisor
-
-    # 1. Unknown species without live search -> flags needs_cloud_web_search=True
-    offline_ret = BotanicalKnowledgeRetriever(web_search_fn=None, cache_dir=tmp_path)
-    p_unknown = offline_ret.retrieve_or_search(plant_id="pot_new", species="succulent")
-    assert p_unknown.needs_cloud_web_search is True
-
-    # 2. Cloud LLM web search hook returns species-specific knowledge for a brand new plant ("monstera")
-    def fake_cloud_web_search(species: str, query: str) -> dict:
-        assert "monstera" in species.lower()
-        return {
-            "dry_down_trigger_low": 26.0,
-            "post_watering_peak_target": 38.0,
-            "eff_pct_per_s": 1.6,
-            "needs_dry_down_cycle": True,
-            "source": "cloud_web_search_horticulture",
-            "notes": "龟背竹需充分见干见湿防烂根",
-        }
-
+def test_integrated_hand2_botanical_prior_search_and_history_ref(tmp_path: Path) -> None:
     mgr = UnifiedPolicyManager("pot_monstera")
     arch = NewProblemArchive(tmp_path / "arch.json")
-    tb = CloudToolbox(
+
+    # 1. Unknown species without live search -> flags needs_cloud_web_search=True
+    tb_offline = CloudToolbox(
         device_code="pot_monstera",
         soil_events=[],
         vision_records=[],
         policy_manager=mgr,
         archive=arch,
-        web_search_fn=fake_cloud_web_search,
     )
-    prof = tb.search_botanical_knowledge("monstera")
-    assert prof.dry_down_trigger_low == 26.0
-    assert prof.post_watering_peak_target == 38.0
-    assert prof.needs_cloud_web_search is False
+    p_unknown = tb_offline.lookup_botanical_prior("succulent")
+    assert p_unknown.needs_cloud_web_search is True
+    assert p_unknown.ref_eff_pct_per_s is None
 
-    # 3. History calibration updates eff_pct_per_s per pot
-    advisor = CareAdvisor()
+    # 2. Integrated Hand 2 with live cloud search hook + historical factual efficiency reference
+    def fake_cloud_search(species: str, query: str) -> dict:
+        assert "monstera" in species.lower()
+        return {
+            "optimal_moisture_low": 26.0,
+            "optimal_moisture_high": 38.0,
+            "source": "cloud_web_search_horticulture",
+            "notes": "龟背竹见干见湿防烂根参考区间",
+        }
+
     hist_events = [{"y": 0, "dose_s": 5.0, "actual_rise": 8.5} for _ in range(6)]
-    cal_prof = advisor.calibrate_from_history(prof, hist_events)
-    assert cal_prof.eff_pct_per_s == 1.7
-    assert cal_prof.calibrated_events == 6
-
-    # 4. Dry-down cycle ("见干见湿"): 34% >= 26% -> wait_dry_down (roots breathe!)
-    adv_dry = advisor.advise(cal_prof, current_moisture=34.0)
-    assert adv_dry.action == "wait_dry_down" and adv_dry.recommended_dose_s == 0.0
-
-    # 5. Slightly below trigger (25.0%) + healthy leaves -> allow extra aeration
-    healthy_v = VisionV1Record.from_json({
-        "confidence": 0.9, "image_quality": "good", "target_detected": True,
-        "overall_visual_state": "healthy", "wilting": False,
-    })
-    adv_wait = advisor.advise(cal_prof, current_moisture=25.0, vision=healthy_v)
-    assert adv_wait.action == "wait_vision_healthy"
-
-    # 6. Ready to water (24.0% < 26.0%) -> precise dose to lift to 38.0% peak
-    adv_water = advisor.advise(cal_prof, current_moisture=24.0)
-    assert adv_water.action == "water_precise"
-    assert 7.5 <= adv_water.recommended_dose_s <= 9.0
-    assert adv_water.expected_peak_moisture <= 38.5
+    tb_online = CloudToolbox(
+        device_code="pot_monstera",
+        soil_events=hist_events,
+        vision_records=[],
+        policy_manager=mgr,
+        archive=arch,
+        web_search_fn=fake_cloud_search,
+    )
+    prior = tb_online.lookup_botanical_prior("monstera")
+    assert prior.optimal_moisture_low == 26.0
+    assert prior.optimal_moisture_high == 38.0
+    assert prior.ref_eff_pct_per_s == 1.7
+    assert prior.calibrated_samples == 6
+    assert prior.needs_cloud_web_search is False
