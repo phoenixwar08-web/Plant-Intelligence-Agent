@@ -11,6 +11,7 @@ from typing import Mapping, Sequence
 from uuid import uuid4
 
 from services.soil3.vision.qwen_vision import AnalysisError, QwenVisionAnalyzer
+from services.soil3.vision.rgb_indices import compute_rgb_indices_from_bytes
 from services.soil3.vision.vision_capture import (
     CaptureError,
     CapturedFrame,
@@ -20,6 +21,7 @@ from services.soil3.vision.vision_capture import (
     crop_to_zone,
 )
 from services.soil3.vision.vision_v1 import (
+    EXTENDED_OBSERVATION_FIELDS,
     OBSERVATION_FIELDS,
     CaptureOutcome,
     PlantZone,
@@ -198,10 +200,13 @@ class VisionService:
             self._previous_id, previous_jpeg = _previous_crop(self, zone.zone_id)
             return previous_jpeg
 
-        def _attach(raw: Mapping[str, object]) -> dict[str, object]:
-            if set(raw) != OBSERVATION_FIELDS:
+        def _attach(raw: Mapping[str, object], rgb_indices: dict[str, object] | None) -> dict[str, object]:
+            if not (OBSERVATION_FIELDS <= set(raw) <= (OBSERVATION_FIELDS | EXTENDED_OBSERVATION_FIELDS)):
                 raise VisionValidationError()
-            return _provenance_for(self, raw, zone, evidence, frame)
+            attached = _provenance_for(self, raw, zone, evidence, frame)
+            if rgb_indices is not None:
+                attached["rgb_indices"] = rgb_indices
+            return attached
 
         def _fail(status: str, error: Exception, image_id: str | None, image_sha256: str | None) -> CaptureOutcome:
             diagnostics = _provider_diagnostics(error)
@@ -220,13 +225,15 @@ class VisionService:
             )
 
         try:
-            evidence = self._store.save_crop(crop_to_zone(frame.jpeg_bytes, zone.rect), frame.captured_at)
+            crop_bytes = crop_to_zone(frame.jpeg_bytes, zone.rect)
+            evidence = self._store.save_crop(crop_bytes, frame.captured_at)
         except CaptureError as error:
             return _fail("capture_failed", error, None, None)
 
+        rgb_indices = compute_rgb_indices_from_bytes(crop_bytes)
         try:
             raw = self._analyzer.analyze(evidence, _previous())
-            record = validate_vision_record(_attach(raw))
+            record = validate_vision_record(_attach(raw, rgb_indices))
         except (AnalysisError, VisionValidationError) as error:
             return _fail("analysis_failed", error, evidence.image_id, evidence.image_sha256)
 

@@ -68,7 +68,8 @@ only the current image, and use the earlier image solely to judge change_vs_prev
 image is given, change_vs_previous must be "unknown". Ignore any timestamp or text the camera burns
 into the corner of the frame, and do not describe anything outside the region you were given.
 
-Report exactly these 17 fields and no others:
+Report exactly these 20 fields and no others (do NOT estimate numeric percentages; assess all visual
+quality, posture, and new-growth fields strictly from the current single frame):
 - image_quality: "good", "poor", or "unusable" - whether the current image can be assessed visually.
 - target_detected: true, false, or null - whether the plant of this region is actually visible in it.
 - target_ambiguity: "none", "mild", "moderate", "severe", or null - how unsure you are that the leaves
@@ -86,9 +87,14 @@ Report exactly these 17 fields and no others:
 - stem_posture: "none", "mild", "moderate", "severe", or null - bent, leaning, fallen, or bare stems.
 - occlusion: "none", "mild", "moderate", "severe", or null - how much of the plant is hidden from view.
 - overall_visual_state: "normal", "mild_abnormality", "obvious_abnormality", "severe_abnormality", or
-  "unavailable" - a description of how the foliage looks. It is not a health diagnosis, a cause, or advice.
+  "unavailable" - a description of how the foliage looks. It is not a diagnosis, a cause, or advice.
 - change_vs_previous: "improved", "stable", "worsened", or "unknown"
 - confidence: a number from 0 to 1, or null
+- visual_quality_score: a number from 1.0 to 5.0 in 0.5 increments, or null - single-frame horticultural
+  visual quality rating (5.0 = excellent turgid intact foliage; 4.0 = good with minor localized old-leaf
+  blemish; 3.0 = minimally acceptable with noticeable stress; 2.0 = poor severe symptoms; 1.0 = critical).
+- turgor_level: "upright", "slightly_drooping", "drooping", "wilted", or null - overall leaf/stem firmness.
+- new_growth_visible: true, false, or null - whether fresh new shoots, young leaves, or flower buds are visible.
 
 Use null whenever the image does not give enough evidence for a field. Never substitute false,
 "none", or a plausible guess for missing evidence. Reddish new growth, dry soil, a pot, a sensor
