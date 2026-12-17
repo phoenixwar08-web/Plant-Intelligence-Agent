@@ -21,6 +21,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
 
 from .archive_incubator import NewProblemArchive
+from .care_advisor import BotanicalKnowledgeRetriever, PlantCareProfile, WebSearchFn
 from .policy_config import UnifiedPolicyManager
 from .rulers import BotanicalPrior, RulerVerdict, VisionV1Record
 
@@ -79,12 +80,14 @@ class CloudToolbox:
         vision_records: list[VisionV1Record],
         policy_manager: UnifiedPolicyManager,
         archive: NewProblemArchive,
+        web_search_fn: WebSearchFn | None = None,
     ):
         self.device_code = device_code
         self.soil_events = soil_events
         self.vision_records = vision_records
         self.policy_manager = policy_manager
         self.archive = archive
+        self.knowledge_retriever = BotanicalKnowledgeRetriever(web_search_fn=web_search_fn)
         self.tickets: list[InspectionTicket] = []
 
     # --- Hand 1: Read-Only Multi-Source Query ---
@@ -150,15 +153,30 @@ class CloudToolbox:
         }
 
     def lookup_botanical_prior(self, species: str) -> BotanicalPrior:
-        info = BOTANICAL_PRIOR_DB.get(species.lower().strip(), BOTANICAL_PRIOR_DB["rose"])
+        prof = self.search_botanical_knowledge(species)
         return BotanicalPrior(
             plant_id=self.device_code,
-            species=info["species"],
-            optimal_moisture_low=info["optimal_moisture_low"],
-            optimal_moisture_high=info["optimal_moisture_high"],
-            expected_min_rise_pct=info["expected_min_rise_pct"],
-            expected_min_eff_pct_per_s=info["expected_min_eff_pct_per_s"],
-            source=info["source"],
+            species=prof.species,
+            optimal_moisture_low=prof.dry_down_trigger_low,
+            optimal_moisture_high=prof.post_watering_peak_target,
+            expected_min_rise_pct=2.0,
+            expected_min_eff_pct_per_s=0.25,
+            source=prof.source,
+        )
+
+    def search_botanical_knowledge(
+        self,
+        species: str,
+        query: str | None = None,
+        *,
+        force_refresh: bool = False,
+    ) -> PlantCareProfile:
+        """Cloud Hand 2: Retrieve/search species-specific dry-down & peak watering knowledge."""
+        return self.knowledge_retriever.retrieve_or_search(
+            plant_id=self.device_code,
+            species=species,
+            query=query,
+            force_refresh=force_refresh,
         )
 
     # --- Hand 3: Bounded Policy Action & Inspection Ticket ---
