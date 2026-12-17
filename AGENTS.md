@@ -49,15 +49,16 @@ For each Issue, create one independent branch from the latest `main` (for exampl
 
 An implementation task reaches **PR Ready for Review** after its own tests and Review handoff. An Issue is accepted only after the Owner has approved and manually merged its PR into `main`. Task order, ownership, and acceptance timing are defined only by the current GitHub Issues.
 
-## Deployment cadence
+## Deployment and verification cadence
 
-Every production version change, including a hotfix, must be recorded on GitHub before deployment. Deploy from a GitHub commit merged into `main` through the Owner-approved PR workflow. Record the exact commit SHA and PR in the deployment record so the running version can be traced to GitHub.
+Every version change, including a hotfix, must be developed and recorded on an independent GitHub branch (never directly on `main`).
 
-Use **Issue-level local acceptance and Day-level unified deployment**. A single Issue requires implementation, focused tests, full regression when the environment permits, Review, and an Owner-merged PR; it must not trigger an openEuler deployment or standalone production demonstration.
+Use **Branch Develop → Root Verify → Merge to Main**:
 
-After every Issue in the same Day has merged, start from the latest `main` and perform one Day-level integration test, unified openEuler deployment, real-environment demonstration, and cross-module data-chain/boundary verification. The Day is complete only after that verification succeeds.
-
-An Issue may receive a separate real camera, provider, or hardware smoke test only when the Owner explicitly approves it because that dependency is necessary to validate its core assumption. Such a smoke test is not the Day deployment and must not modify other production modules. Do not ask to deploy after each Issue.
+1. **Develop on a branch**: Implement the change on an independent feature/Issue branch and pass local focused tests and regression checks first.
+2. **Verify on `root` before merging to `main`**: With Owner confirmation, deploy/stage the exact branch commit SHA on the `root` openEuler host for real-environment verification (while preserving Phase3 safety boundaries, production data protection, and clean rollback capability). Record the exact branch commit SHA, PR number, and verification results so every running version is traceable to GitHub.
+3. **Merge to `main` only after verification passes**: Once `root` verification succeeds and Review handoff is complete, the Owner approves and manually merges the PR into `main`. This keeps `main` guaranteed to contain verified, working code.
+4. **Dev-only modules stay off `root`**: Work explicitly designated as in-progress development or offline research stays on its branch and must not be deployed to `root` until ready for verification.
 
 ## Review handoff
 
