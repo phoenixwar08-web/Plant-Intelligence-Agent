@@ -1,0 +1,130 @@
+TY  - JOUR
+AU  - Zollinger, Nickolee
+AU  - Kjelgren, Roger
+AU  - Cerny-Koenig, Teresa
+AU  - Kopp, Kelly
+AU  - Koenig, Rich
+TI  - Drought responses of six ornamental herbaceous perennials
+JO  - Scientia Horticulturae
+VL  - 109
+IS  - 3
+SP  - 267
+EP  - 274
+PY  - 2006
+DO  - 10.1016/j.scienta.2006.05.006
+KW  - Visual Quality Rating
+KW  - Potted Plant Care
+KW  - Drought Stress
+N1  - Dimension 1 (Visual Quality): Establishes the 1-5 horticultural visual quality rating scale for ornamental plants under water stress.
+ER  -
+
+TY  - JOUR
+AU  - Burnett, Stephanie E.
+AU  - van Iersel, Marc W.
+TI  - Morphology and Irrigation Efficiency of Gaura lindheimeri Grown with Capacitance Sensor-controlled Irrigation
+JO  - HortScience
+VL  - 43
+IS  - 5
+SP  - 1555
+EP  - 1560
+PY  - 2008
+DO  - 10.21273/HORTSCI.43.5.1555
+KW  - Visual Quality
+KW  - Water Use Efficiency
+KW  - Capacitance Sensor
+KW  - Potted Plant Irrigation
+N1  - Dimension 1 & 4 (Visual Quality + WUE): Demonstrates sensor-controlled substrate moisture improves both plant morphology/visual quality and water use efficiency over over-irrigation.
+ER  -
+
+TY  - JOUR
+AU  - Meyer, George E.
+AU  - Neto, Joao Camargo
+TI  - Verification of color vegetation indices for automated crop imaging applications
+JO  - Computers and Electronics in Agriculture
+VL  - 63
+IS  - 2
+SP  - 282
+EP  - 293
+PY  - 2008
+DO  - 10.1016/j.compag.2008.03.009
+KW  - ExG
+KW  - RGB Phenotyping
+KW  - Canopy Segmentation
+N1  - Dimension 1 (Deterministic RGB Index): Foundational verification of Excess Green (ExG/ExGR) indices for non-destructive RGB canopy segmentation and projected leaf area estimation.
+ER  -
+
+TY  - JOUR
+AU  - Sonnentag, Oliver
+AU  - Hufkens, Koen
+AU  - Teshera-Sterne, Cory
+AU  - Young, Adam M.
+AU  - Friedl, Mark A.
+AU  - Braswell, Bobby H.
+AU  - Milliman, Tom
+AU  - O'Keefe, John F.
+AU  - Richardson, Andrew D.
+TI  - Digital repeat photography for phenological research in forest ecosystems
+JO  - Agricultural and Forest Meteorology
+VL  - 152
+SP  - 159
+EP  - 177
+PY  - 2012
+DO  - 10.1016/j.agrformet.2011.09.009
+KW  - GCC
+KW  - Repeat Photography
+KW  - Greenness Trajectory
+N1  - Dimension 1 (Deterministic RGB Index): Authoritative benchmark for fixed-camera Green Chromatic Coordinate (GCC) tracking robust to illumination variation.
+ER  -
+
+TY  - JOUR
+AU  - Wakamori, Kazumasa
+AU  - Mizuno, Ryosuke
+AU  - Nakanishi, Gota
+AU  - Mineno, Hiroshi
+TI  - Multimodal neural network with clustering-based drop for estimating plant water stress
+JO  - Computers and Electronics in Agriculture
+VL  - 168
+SP  - 105118
+PY  - 2020
+DO  - 10.1016/j.compag.2019.105118
+KW  - Multimodal
+KW  - Plant Water Stress
+KW  - RGB Imaging
+KW  - Environmental Sensors
+N1  - Dimension 1 & 2 (Multimodal Stress): Combines RGB morphological/wilting cues with sensor time-series to estimate plant water stress.
+ER  -
+
+TY  - JOUR
+AU  - Nemali, Krishna S.
+AU  - van Iersel, Marc W.
+TI  - An automated system for controlling drought stress and irrigation in potted plants
+JO  - Scientia Horticulturae
+VL  - 110
+IS  - 3
+SP  - 292
+EP  - 297
+PY  - 2006
+DO  - 10.1016/j.scienta.2006.07.009
+KW  - Automated Irrigation
+KW  - Soil Moisture Sensor
+KW  - Potted Plants
+N1  - Dimension 2 & 3 (Root-Zone Closed-Loop Irrigation): Classic foundational paper on automated soil-moisture-sensor-based irrigation control for potted plants.
+ER  -
+
+TY  - JOUR
+AU  - van Iersel, Marc W.
+AU  - Chappell, Matthew
+AU  - Lea-Cox, John D.
+TI  - Sensors for Improved Efficiency of Irrigation in Greenhouse and Nursery Production
+JO  - HortTechnology
+VL  - 23
+IS  - 6
+SP  - 735
+EP  - 746
+PY  - 2013
+DO  - 10.21273/HORTTECH.23.6.735
+KW  - Substrate VWC
+KW  - Dry-Down Rhythm
+KW  - Irrigation Thresholds
+N1  - Dimension 2 & 3 (Substrate VWC & Rhythm): Comprehensive synthesis of substrate volumetric water content (VWC) control, overwatering risk, and potted plant quality.
+ER  -
