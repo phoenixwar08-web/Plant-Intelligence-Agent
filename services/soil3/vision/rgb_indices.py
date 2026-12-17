@@ -96,7 +96,8 @@ def compute_rgb_indices_from_bytes(
         with Image.open(io.BytesIO(image_bytes)) as img:
             rgb_img = img.convert("RGB")
             if max(rgb_img.size) > max_side:
-                rgb_img.thumbnail((max_side, max_side), Image.Resampling.BILINEAR)
+                resample = getattr(Image, "Resampling", Image).BILINEAR
+                rgb_img.thumbnail((max_side, max_side), resample)
             arr = np.asarray(rgb_img, dtype=np.uint8)
     except (UnidentifiedImageError, OSError, ValueError):
         return None
