@@ -189,3 +189,46 @@ def test_runtime_v2_end_to_end_escalation_and_shadow_gate(tmp_path: Path) -> Non
         gguf_integrity_ok=True,
     )
     assert rep_pass.passed is True
+
+
+def test_integrated_hand2_botanical_prior_search_and_history_ref(tmp_path: Path) -> None:
+    mgr = UnifiedPolicyManager("pot_monstera")
+    arch = NewProblemArchive(tmp_path / "arch.json")
+
+    # 1. Unknown species without live search -> flags needs_cloud_web_search=True
+    tb_offline = CloudToolbox(
+        device_code="pot_monstera",
+        soil_events=[],
+        vision_records=[],
+        policy_manager=mgr,
+        archive=arch,
+    )
+    p_unknown = tb_offline.lookup_botanical_prior("succulent")
+    assert p_unknown.needs_cloud_web_search is True
+    assert p_unknown.ref_eff_pct_per_s is None
+
+    # 2. Integrated Hand 2 with live cloud search hook + historical factual efficiency reference
+    def fake_cloud_search(species: str, query: str) -> dict:
+        assert "monstera" in species.lower()
+        return {
+            "optimal_moisture_low": 26.0,
+            "optimal_moisture_high": 38.0,
+            "source": "cloud_web_search_horticulture",
+            "notes": "龟背竹见干见湿防烂根参考区间",
+        }
+
+    hist_events = [{"y": 0, "dose_s": 5.0, "actual_rise": 8.5} for _ in range(6)]
+    tb_online = CloudToolbox(
+        device_code="pot_monstera",
+        soil_events=hist_events,
+        vision_records=[],
+        policy_manager=mgr,
+        archive=arch,
+        web_search_fn=fake_cloud_search,
+    )
+    prior = tb_online.lookup_botanical_prior("monstera")
+    assert prior.optimal_moisture_low == 26.0
+    assert prior.optimal_moisture_high == 38.0
+    assert prior.ref_eff_pct_per_s == 1.7
+    assert prior.calibrated_samples == 6
+    assert prior.needs_cloud_web_search is False
