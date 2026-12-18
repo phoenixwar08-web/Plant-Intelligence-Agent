@@ -103,3 +103,17 @@ def test_care_evaluator_thriving_and_visual_veto():
     res_veto = evaluate_care_quality(bad_visual, good_soil, window_type="long_7d")
     assert res_veto.veto_triggered
     assert res_veto.grade_en == "Stressed"
+
+
+def test_daytime_hour_hard_filter_excludes_dawn_and_dusk():
+    # Dawn (5.8h) and dusk (18.8h) frames with low GCC/PLA must be ignored when daytime frames exist
+    mixed = [
+        VisualDayPoint(0.0, 4.5, 0.45, 0.44, 0.03, hour_cst=12.5),
+        VisualDayPoint(1.0, 3.0, 0.30, 0.05, 0.40, hour_cst=5.8),   # dawn noise -> filtered out
+        VisualDayPoint(2.0, 3.0, 0.31, 0.06, 0.38, hour_cst=18.8),  # dusk noise -> filtered out
+        VisualDayPoint(3.0, 4.5, 0.46, 0.45, 0.03, hour_cst=13.0),
+    ]
+    good_soil = SoilWindowSummary(0.9, 2, 0.0, (1.7,), 1.7, 3.0, 3.0, 0.0, 2, 0, 0)
+    res = evaluate_care_quality(mixed, good_soil, window_type="short_72h")
+    assert res.visual_static_1_to_5 == 4.5
+    assert res.grade_en == "Thriving"

@@ -33,6 +33,7 @@ class VisualDayPoint:
     yellow_brown_ratio: float        # Deterministic yellow/brown foliage pixel fraction (0..1)
     image_quality: str = "good"
     brightness_mean: float = 0.45
+    hour_cst: float | None = None    # Local daytime hour (0..24); if provided, strictly filtered to [9.0, 16.0]
     turgor_level: str = "upright"
     new_growth_visible: bool = False
 
@@ -83,10 +84,16 @@ def _clip100(x: float) -> float:
 
 
 def evaluate_visual_dimension(points: Sequence[VisualDayPoint]) -> tuple[float, float, float, float, float, float]:
-    """Compute Dim 1 (0..100) from daytime good-quality frames: 70% static + 30% cross-day trend."""
-    valid = [p for p in points if p.image_quality == "good" and p.brightness_mean >= 0.15]
+    """Compute Dim 1 (0..100) from daytime (09:00-16:00) good-quality frames: 70% static + 30% trend."""
+    valid = [
+        p
+        for p in points
+        if p.image_quality == "good"
+        and p.brightness_mean >= 0.15
+        and (p.hour_cst is None or (9.0 <= p.hour_cst <= 16.0))
+    ]
     if not valid:
-        raise ValueError("No valid daytime good-quality visual frames available for evaluation")
+        raise ValueError("No valid daytime (09:00-16:00) good-quality visual frames available for evaluation")
 
     valid.sort(key=lambda p: p.day_index)
     mean_vqs = sum(p.visual_quality_score for p in valid) / len(valid)

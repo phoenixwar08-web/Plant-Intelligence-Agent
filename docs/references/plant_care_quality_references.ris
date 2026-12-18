@@ -128,3 +128,36 @@ KW  - Dry-Down Rhythm
 KW  - Irrigation Thresholds
 N1  - Dimension 2 & 3 (Substrate VWC & Rhythm): Comprehensive synthesis of substrate volumetric water content (VWC) control, overwatering risk, and potted plant quality.
 ER  -
+
+TY  - JOUR
+AU  - Hao, Kun
+AU  - Fei, Liangjun
+AU  - Liu, Lihua
+AU  - Jie, Feilong
+AU  - Peng, Youliang
+AU  - Liu, Xiaogang
+TI  - Comprehensive Evaluation on the Yield, Quality, and Water-Nitrogen Use Efficiency of Mountain Apple Under Surge-Root Irrigation in the Loess Plateau Based on the Improved TOPSIS Method
+JO  - Frontiers in Plant Science
+VL  - 13
+SP  - 853546
+PY  - 2022
+DO  - 10.3389/fpls.2022.853546
+KW  - TOPSIS
+KW  - Entropy Weight
+KW  - Irrigation Evaluation
+KW  - Water Use Efficiency
+N1  - Multi-Criteria Weighting: Uses Entropy-Weighted TOPSIS to objectively weight crop quality, yield, and water use efficiency across irrigation regimes.
+ER  -
+
+TY  - JOUR
+AU  - Agricultural Water Management Authors
+TI  - Multi-Objective Optimization of Farmland Water Level and Nitrogen Management Using TOPSIS-Entropy Evaluation
+JO  - Agricultural Water Management
+PY  - 2024
+DO  - 10.1016/j.agwat.2024.108840
+KW  - Agricultural Water Management
+KW  - TOPSIS
+KW  - Entropy Weight
+KW  - Waterlogging
+N1  - Multi-Criteria Weighting: Q1 Agricultural Water Management paper applying TOPSIS-Entropy weighting to multi-objective water-level and stress evaluation.
+ER  -
