@@ -31,3 +31,26 @@ def test_retry_and_dedup():
     event = dict(kind="boundary", id="b", at=now.isoformat())
     assert tick(db, now, [event], capture) == "cooldown"
     assert capture.call_count == 2
+
+from services.soil3.vision.observer import intent, limits_from, readings, telemetry
+
+
+def test_real_formats(tmp_path):
+    import json
+    now = datetime(2026, 12, 19, 13, 1, 24, tzinfo=CST)
+    log = ["2026-12-19 13:01:24 [CRITICAL] decision_brain: [Brain] emergency graded pulse: severity=mild"]
+    assert intent(log, now)
+    assert not intent(log, now + timedelta(seconds=10))
+    assert not intent(log + ["decision_brain: 准备下发灌溉指令"], now)
+    state = tmp_path / "latest.json"
+    state.write_text(json.dumps(dict(device_code="soil3", observed_at=now.isoformat(),
+                                     safety=dict(target_low=32, field_capacity=45))))
+    assert limits_from(state, now) == (32, 45)
+    assert limits_from(state, now + timedelta(hours=1)) is None
+    lines = ["bad", "2026/12/19 12:45:00,id,19,36,320,0,400,0",
+             "2026/12/19 12:50:00,id,19,33,320,0,400,0",
+             "2026/12/19 12:55:00,id,19,32,320,0,400,0",
+             "2026/12/19 13:00:00,id,19,44,320,1,400,6"]
+    events = telemetry(readings(lines), (32, 45), now)
+    assert [e["kind"] for e in events] == ["boundary", "water_confirmed", "boundary"]
+    assert len(telemetry(readings(lines), None, now)) == 1

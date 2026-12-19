@@ -1,0 +1,19 @@
+[Unit]
+Description=Soil3 independent vision observer
+After=network-online.target
+
+[Service]
+WorkingDirectory=/root/water/releases/plant-intelligence-release
+EnvironmentFile=/root/water/runtime/secrets/vision.test.env
+EnvironmentFile=/root/water/runtime/instances/soil3/agent_chain/config/vision_soil3_20260921.env
+ExecStart=/root/water/runtime/venvs/soil3-vision/bin/python -B -m services.soil3.vision.observer
+StateDirectory=soil3-vision
+Restart=on-failure
+RestartSec=60
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/root/water/data/soil3/vision
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
