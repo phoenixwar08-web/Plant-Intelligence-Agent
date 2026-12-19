@@ -16,13 +16,16 @@ Equips the Cloud LLM with four strictly scoped hands when local Qwen3.5-4B + ada
 """
 from __future__ import annotations
 
+import statistics
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
-from typing import Any, Literal
+from typing import Any, Callable, Literal
 
 from .archive_incubator import NewProblemArchive
 from .policy_config import UnifiedPolicyManager
 from .rulers import BotanicalPrior, RulerVerdict, VisionV1Record
+
+WebSearchFn = Callable[[str, str], dict[str, Any] | None]
 
 
 def _to_dt(ts: str) -> datetime:
@@ -79,12 +82,15 @@ class CloudToolbox:
         vision_records: list[VisionV1Record],
         policy_manager: UnifiedPolicyManager,
         archive: NewProblemArchive,
+        web_search_fn: WebSearchFn | None = None,
     ):
         self.device_code = device_code
         self.soil_events = soil_events
         self.vision_records = vision_records
         self.policy_manager = policy_manager
         self.archive = archive
+        self.web_search_fn = web_search_fn
+        self._prior_cache: dict[str, BotanicalPrior] = {}
         self.tickets: list[InspectionTicket] = []
 
     # --- Hand 1: Read-Only Multi-Source Query ---
@@ -149,17 +155,84 @@ class CloudToolbox:
             "cooldown_25m_satisfied": elapsed_min >= self.policy_manager.guardrails.min_cooldown_min,
         }
 
-    def lookup_botanical_prior(self, species: str) -> BotanicalPrior:
-        info = BOTANICAL_PRIOR_DB.get(species.lower().strip(), BOTANICAL_PRIOR_DB["rose"])
-        return BotanicalPrior(
-            plant_id=self.device_code,
-            species=info["species"],
-            optimal_moisture_low=info["optimal_moisture_low"],
-            optimal_moisture_high=info["optimal_moisture_high"],
-            expected_min_rise_pct=info["expected_min_rise_pct"],
-            expected_min_eff_pct_per_s=info["expected_min_eff_pct_per_s"],
-            source=info["source"],
-        )
+    def lookup_botanical_prior(
+        self,
+        species: str,
+        *,
+        query: str | None = None,
+        force_refresh: bool = False,
+    ) -> BotanicalPrior:
+        """
+        Hand 2 (Compute & Prior):
+        Looks up soft botanical reference (dry-down trigger & peak range) for ANY species:
+          1. Live cloud web/literature search via `web_search_fn` when configured.
+          2. Built-in seed for known species.
+          3. Conservative fallback flagging `needs_cloud_web_search=True` for unknown species.
+        Also attaches factual historical `ref_eff_pct_per_s` when normal soil_events exist.
+        Provides soft context for models & Ruler 1 — never forces rigid if/else watering actions.
+        """
+        sp_key = species.lower().strip()
+        if not force_refresh and sp_key in self._prior_cache:
+            return self._prior_cache[sp_key]
+
+        # Compute factual per-pot median efficiency from normal historical events if available
+        effs = [
+            float(e["actual_rise"]) / float(e["dose_s"])
+            for e in self.soil_events
+            if int(e.get("y", 0)) == 0 and float(e.get("dose_s", 0.0)) > 0.5 and float(e.get("actual_rise", 0.0)) > 0.5
+        ]
+        ref_eff = round(statistics.median(effs), 3) if len(effs) >= 5 else None
+
+        prior: BotanicalPrior | None = None
+        if self.web_search_fn is not None:
+            q = query or f"{species} potted soil moisture dry-down watering range root rot prevention"
+            res = self.web_search_fn(species, q)
+            if isinstance(res, dict) and "optimal_moisture_low" in res and "optimal_moisture_high" in res:
+                lo = max(15.0, min(float(res["optimal_moisture_low"]), 45.0))
+                hi = max(lo + 5.0, min(float(res["optimal_moisture_high"]), 55.0))
+                prior = BotanicalPrior(
+                    plant_id=self.device_code,
+                    species=species,
+                    optimal_moisture_low=round(lo, 2),
+                    optimal_moisture_high=round(hi, 2),
+                    ref_eff_pct_per_s=ref_eff,
+                    source=str(res.get("source") or "cloud_web_search"),
+                    needs_cloud_web_search=False,
+                    calibrated_samples=len(effs),
+                    notes=str(res.get("notes") or ""),
+                )
+
+        if prior is None and sp_key in BOTANICAL_PRIOR_DB:
+            info = BOTANICAL_PRIOR_DB[sp_key]
+            prior = BotanicalPrior(
+                plant_id=self.device_code,
+                species=info["species"],
+                optimal_moisture_low=info["optimal_moisture_low"],
+                optimal_moisture_high=info["optimal_moisture_high"],
+                expected_min_rise_pct=info["expected_min_rise_pct"],
+                expected_min_eff_pct_per_s=info["expected_min_eff_pct_per_s"],
+                ref_eff_pct_per_s=ref_eff,
+                source=info["source"],
+                needs_cloud_web_search=False,
+                calibrated_samples=len(effs),
+                notes=info.get("notes", ""),
+            )
+
+        if prior is None:
+            prior = BotanicalPrior(
+                plant_id=self.device_code,
+                species=species,
+                optimal_moisture_low=30.0,
+                optimal_moisture_high=38.0,
+                ref_eff_pct_per_s=ref_eff,
+                source="unknown_species_fallback",
+                needs_cloud_web_search=True,
+                calibrated_samples=len(effs),
+                notes=f"未知品种 '{species}'，建议云端联网检索该品种养护先验。",
+            )
+
+        self._prior_cache[sp_key] = prior
+        return prior
 
     # --- Hand 3: Bounded Policy Action & Inspection Ticket ---
     def adjust_care_policy(

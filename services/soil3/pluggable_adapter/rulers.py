@@ -13,15 +13,18 @@ from typing import Any, Literal
 
 @dataclass
 class BotanicalPrior:
-    """Ruler 1 Cold-Start Prior (from botanical literature, later calibrated per plant)."""
+    """Ruler 1 Cold-Start Prior & soft factual reference for LLM/adapters (never a rigid rule tree)."""
     plant_id: str
     species: str
     optimal_moisture_low: float
     optimal_moisture_high: float
     expected_min_rise_pct: float = 2.0
     expected_min_eff_pct_per_s: float = 0.25
+    ref_eff_pct_per_s: float | None = None
     source: str = "botanical_literature_prior"
+    needs_cloud_web_search: bool = False
     calibrated_samples: int = 0
+    notes: str = ""
 
 
 @dataclass
