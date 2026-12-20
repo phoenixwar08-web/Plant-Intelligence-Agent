@@ -12,7 +12,7 @@ Phase3 remains the final safety and execution authority. `state.v1` is complete 
 
 ## Start here, then read only what the task needs
 
-Read this file and the assigned GitHub Issue first. Then use the smallest relevant route:
+Follow the global workflow. Identify deliverables and acceptance criteria from the task and any assigned Issue. Diagnose failures, correct them within scope and verify again. Consult relevant sources as needed.
 
 | Task | Read next |
 | --- | --- |
@@ -33,7 +33,7 @@ Repository source and production runtime data are separate. Normal development c
 
 ## Scope rules
 
-- The Issue is the modification boundary. Reuse existing capability first; add a module only when the current structure cannot carry the authorized work.
+- Use the user request for standalone local work and the assigned Issue for tracked work. Proceed through verification without requiring a new Issue or repeating an existing authorization. Reuse existing capability first; add a module only when the current structure cannot carry the authorized work.
 - Make the smallest change that solves the stated problem. Do not refactor stable code because it looks cleaner or more advanced.
 - Do not edit, move, rename, or repair unrelated modules. Record adjacent problems unless they directly block the Issue; if they do, make the smallest fix and explain it in Review.
 - Do not privately change public/frozen protocols or invent absent facts, timestamps, feedback, measurements, or outcomes.
@@ -47,7 +47,7 @@ When sources conflict, use this order: explicit Issue scope → local `AGENTS.md
 
 For each Issue, create one independent branch from the latest `main` (for example, `issue-<number>-<short-name>`). Agents may commit and push their own Issue branch, create or update its PR to `main`, and respond to Review feedback. They must not merge it.
 
-An implementation task reaches **PR Ready for Review** after its own tests and Review handoff. An Issue is accepted only after the Owner has approved and manually merged its PR into `main`. Task order, ownership, and acceptance timing are defined only by the current GitHub Issues.
+An Issue implementation reaches **PR Ready for Review** after its own tests and Review handoff. An Issue is accepted only after the Owner has approved and manually merged its PR into `main`. Task order, ownership, and acceptance timing are defined only by the current GitHub Issues.
 
 ## Deployment and verification cadence
 
@@ -62,7 +62,7 @@ Use **Branch Develop → Root Verify → Merge to Main**:
 
 ## Review handoff
 
-After tests and diff review, submit **Review**—do not self-close the Issue. State:
+For Issue work, after tests and diff review, submit **Review**—do not self-close the Issue. State:
 
 1. What changed.
 2. What was explicitly not changed.
